@@ -8,6 +8,7 @@ import { askLLM } from './llm.mjs'
 import { buildMessages } from './prompt.mjs'
 import { ProposalSchema } from './schema.mjs'
 import { checkEdits, applyEdits, stillParses } from './validate.mjs'
+import { checkpoint, restore } from './git.mjs'
 
 const PORT = 5175
 const HOST = '127.0.0.1'
@@ -190,6 +191,60 @@ app.post('/propose', async (request, reply) => {
   }
 })
 
+app.post('/apply', async (request, reply) => {
+  const body = request.body ?? {}
+  const parsed = parseSrc(body.src)
+  if (!parsed) return reply.code(400).send({ error: 'bad src' })
+
+  const full = safePath(parsed.file)
+  if (!full) return reply.code(400).send({ error: 'bad path' })
+  if (!fs.existsSync(full)) return reply.code(404).send({ error: 'file not found' })
+
+  const check = ProposalSchema.safeParse(body.proposal)
+  if (!check.success) return reply.code(422).send({ error: 'proposal failed schema check' })
+
+  const original = fs.readFileSync(full, 'utf8')
+  let ctx
+  try {
+    ctx = extractSnippet(original, parsed.line)
+  } catch {
+    return reply.code(422).send({ error: 'file could not be parsed' })
+  }
+
+  const problems = checkEdits(check.data, ctx.from, ctx.to, original.split(/\r?\n/))
+  if (problems.length > 0) {
+    return reply.code(422).send({ error: 'apply rejected by validator', problems })
+  }
+
+  const updated = applyEdits(original, check.data)
+  if (!stillParses(updated)) {
+    return reply.code(422).send({ error: 'apply rejected: file would not parse' })
+  }
+
+  const eol = original.includes('\r\n') ? '\r\n' : '\n'
+  try {
+    const madeCheckpoint = await checkpoint(SITE_ROOT, parsed.file)
+    fs.writeFileSync(full, updated.split('\n').join(eol), 'utf8')
+    return { ok: true, checkpoint: madeCheckpoint }
+  } catch (err) {
+    return reply.code(500).send({ error: 'apply failed' })
+  }
+})
+app.post('/undo', async (request, reply) => {
+  const parsed = parseSrc(request.body?.src)
+  if (!parsed) return reply.code(400).send({ error: 'bad src' })
+
+  const full = safePath(parsed.file)
+  if (!full) return reply.code(400).send({ error: 'bad path' })
+  if (!fs.existsSync(full)) return reply.code(404).send({ error: 'file not found' })
+
+  try {
+    await restore(SITE_ROOT, parsed.file)
+    return { ok: true }
+  } catch {
+    return reply.code(500).send({ error: 'undo failed' })
+  }
+})
 await app.listen({ host: HOST, port: PORT })
 console.log(`Server running at http://${HOST}:${PORT}`)
 console.log(`Token: ${TOKEN}`)

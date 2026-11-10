@@ -28,6 +28,8 @@ function App() {
   const [fixError, setFixError] = useState('')
   const [fixInfo, setFixInfo] = useState('')
   const [loading, setLoading] = useState(false)
+  const [applied, setApplied] = useState(false)
+  const [actionMsg, setActionMsg] = useState('')
 
   const PRESETS = [
     'font too small',
@@ -63,6 +65,8 @@ function App() {
     async function getFix() {
     if (!selected || !complaint.trim()) return
     setProposal(null)
+    setApplied(false)
+    setActionMsg('')
     setFixError('')
     setFixInfo('')
     setLoading(true)
@@ -94,6 +98,47 @@ function App() {
     }
   }
 
+  async function acceptFix() {
+    if (!selected || !proposal) return
+    setActionMsg('applying...')
+    try {
+      const res = await fetch(`${SERVER_URL}/apply`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-pf-token': token.trim() },
+        body: JSON.stringify({ src: selected.src, proposal }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setActionMsg(`Accept failed: ${data.error ?? res.status}`)
+        return
+      }
+      setApplied(true)
+      setActionMsg(data.checkpoint ? 'Accepted ✅ (checkpoint commit bana)' : 'Accepted ✅')
+    } catch {
+      setActionMsg('server not reachable')
+    }
+  }
+
+  async function undoFix() {
+    if (!selected) return
+    setActionMsg('undoing...')
+    try {
+      const res = await fetch(`${SERVER_URL}/undo`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-pf-token': token.trim() },
+        body: JSON.stringify({ src: selected.src }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setActionMsg(`Undo failed: ${data.error ?? res.status}`)
+        return
+      }
+      setApplied(false)
+      setActionMsg('Undo ho gaya ↩️')
+    } catch {
+      setActionMsg('server not reachable')
+    }
+  }
   async function testConnection() {
     setStatus('checking...')
     try {
@@ -201,6 +246,11 @@ function App() {
                 ))}
                 <p><b>Reason:</b> {proposal.reason}</p>
                                 <p style={{ fontSize: 11, opacity: 0.7 }}>{fixInfo}</p>
+                <div style={{ marginTop: 8 }}>
+                  <button onClick={acceptFix} disabled={applied}>Accept</button>
+                  <button onClick={undoFix} style={{ marginLeft: 8 }}>Undo</button>
+                </div>
+                {actionMsg && <p>{actionMsg}</p>}
               </div>
             )}
           </div>
