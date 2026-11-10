@@ -113,7 +113,7 @@ function App() {
         return
       }
       setApplied(true)
-      setActionMsg(data.checkpoint ? 'Accepted ✅ (checkpoint commit bana)' : 'Accepted ✅')
+      setActionMsg(data.checkpoint ? 'Fix applied (checkpoint commit created)' : 'Fix applied')
     } catch {
       setActionMsg('server not reachable')
     }
@@ -134,7 +134,7 @@ function App() {
         return
       }
       setApplied(false)
-      setActionMsg('Undo ho gaya ↩️')
+      setActionMsg('Fix reverted')
     } catch {
       setActionMsg('server not reachable')
     }
