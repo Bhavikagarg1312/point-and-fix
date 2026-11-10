@@ -7,7 +7,7 @@ import _traverse from '@babel/traverse'
 import { askLLM } from './llm.mjs'
 import { buildMessages } from './prompt.mjs'
 import { ProposalSchema } from './schema.mjs'
-import { checkEdits } from './validate.mjs'
+import { checkEdits, applyEdits, stillParses } from './validate.mjs'
 
 const PORT = 5175
 const HOST = '127.0.0.1'
@@ -174,6 +174,11 @@ app.post('/propose', async (request, reply) => {
   const problems = checkEdits(check.data, ctx.from, ctx.to, fileLines)
   if (problems.length > 0) {
     return reply.code(422).send({ error: 'proposal rejected by validator', problems })
+  }
+
+  const original = fs.readFileSync(full, 'utf8')
+  if (!stillParses(applyEdits(original, check.data))) {
+    return reply.code(422).send({ error: 'proposal rejected: file would not parse' })
   }
 
   return {
