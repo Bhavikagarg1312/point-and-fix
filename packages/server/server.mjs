@@ -4,12 +4,16 @@ import path from 'node:path'
 import fs from 'node:fs'
 import { parse } from '@babel/parser'
 import _traverse from '@babel/traverse'
+import { askLLM } from './llm.mjs'
+import { buildMessages } from './prompt.mjs'
+import { ProposalSchema } from './schema.mjs'
 
 const PORT = 5175
 const HOST = '127.0.0.1'
 const ALLOWED_ORIGIN = 'http://localhost:5174'
 const ALLOWED_HOSTS = [`127.0.0.1:${PORT}`, `localhost:${PORT}`]
 const TOKEN = randomBytes(24).toString('hex')
+const GROQ_API_KEY = process.env.GROQ_API_KEY
 const SITE_ROOT = path.resolve('..', '..', 'sample-site')
 const ALLOWED_EXT = ['.tsx', '.jsx']
 const traverse = _traverse.default ?? _traverse
@@ -119,6 +123,62 @@ app.post('/context', async (request, reply) => {
   return { ok: true, file: parsed.file, line: parsed.line, col: parsed.col, ...result }
 })
 
+app.post('/propose', async (request, reply) => {
+  const body = request.body ?? {}
+  const parsed = parseSrc(body.src)
+  if (!parsed) return reply.code(400).send({ error: 'bad src' })
+
+  const complaint = typeof body.complaint === 'string' ? body.complaint.trim().slice(0, 200) : ''
+  if (!complaint) return reply.code(400).send({ error: 'complaint missing' })
+
+  const full = safePath(parsed.file)
+  if (!full) return reply.code(400).send({ error: 'bad path' })
+  if (!fs.existsSync(full)) return reply.code(404).send({ error: 'file not found' })
+
+  let ctx
+  try {
+    ctx = extractSnippet(fs.readFileSync(full, 'utf8'), parsed.line)
+  } catch {
+    return reply.code(422).send({ error: 'file could not be parsed' })
+  }
+
+  const messages = buildMessages({
+    snippet: ctx.snippet,
+    complaint,
+    styles: body.styles ?? {},
+    tag: String(body.tag ?? '').slice(0, 20),
+    targetLine: parsed.line,
+  })
+
+  let llm
+  try {
+    llm = await askLLM(messages)
+  } catch (err) {
+    return reply.code(502).send({ error: String(err.message) })
+  }
+
+  let json
+  try {
+    json = JSON.parse(llm.text)
+  } catch {
+    return reply.code(422).send({ error: 'model did not return valid JSON' })
+  }
+
+  const check = ProposalSchema.safeParse(json)
+  if (!check.success) {
+    return reply.code(422).send({ error: 'proposal failed schema check' })
+  }
+
+  return {
+    ok: true,
+    proposal: check.data,
+    range: { from: ctx.from, to: ctx.to },
+    usage: llm.usage,
+    model: llm.model,
+  }
+})
+
 await app.listen({ host: HOST, port: PORT })
 console.log(`Server running at http://${HOST}:${PORT}`)
 console.log(`Token: ${TOKEN}`)
+console.log(GROQ_API_KEY ? 'Groq key: loaded' : 'Groq key: MISSING')
