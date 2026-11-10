@@ -20,6 +20,14 @@ function App() {
   const [complaint, setComplaint] = useState('')
   const [snippet, setSnippet] = useState('')
   const [ctxError, setCtxError] = useState('')
+    type Proposal = {
+    edits: { line: number; old: string; new: string }[]
+    reason: string
+  }
+  const [proposal, setProposal] = useState<Proposal | null>(null)
+  const [fixError, setFixError] = useState('')
+  const [fixInfo, setFixInfo] = useState('')
+  const [loading, setLoading] = useState(false)
 
   const PRESETS = [
     'font too small',
@@ -49,6 +57,40 @@ function App() {
       setSnippet(`Lines ${data.from}-${data.to}\n\n${data.snippet}`)
     } catch {
       setCtxError('server not reachable')
+    }
+  }
+
+    async function getFix() {
+    if (!selected || !complaint.trim()) return
+    setProposal(null)
+    setFixError('')
+    setFixInfo('')
+    setLoading(true)
+    try {
+      const res = await fetch(`${SERVER_URL}/propose`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-pf-token': token.trim(),
+        },
+        body: JSON.stringify({
+          src: selected.src,
+          complaint,
+          tag: selected.tag,
+          styles: selected.styles,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        setFixError(data.error ?? `error ${res.status}`)
+      } else {
+        setProposal(data.proposal)
+        setFixInfo(`${data.model} | tokens: ${data.usage?.total_tokens ?? '?'} | lines ${data.range.from}-${data.range.to}`)
+      }
+    } catch {
+      setFixError('server not reachable')
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -136,12 +178,30 @@ function App() {
             />
             <div style={{ marginTop: 8 }}>
               <button onClick={getContext}>Get context</button>
+              <button onClick={getFix} disabled={loading} style={{ marginLeft: 8 }}>
+                {loading ? 'thinking...' : 'Get fix'}
+              </button>
             </div>
-            {ctxError && <p style={{ color: 'crimson' }}>Error: {ctxError}</p>}
+                       {ctxError && <p style={{ color: 'crimson' }}>Error: {ctxError}</p>}
             {snippet && (
               <pre style={{ background: '#f4f4f4', padding: 8, fontSize: 12, overflow: 'auto' }}>
                 {snippet}
               </pre>
+            )}
+            {fixError && <p style={{ color: 'crimson' }}>Fix error: {fixError}</p>}
+            {proposal && (
+              <div style={{ marginTop: 12, padding: 8, border: '1px solid #888' }}>
+                <p><b>Suggested fix</b></p>
+                {proposal.edits.map((e, i) => (
+                  <div key={i} style={{ fontFamily: 'monospace', fontSize: 13 }}>
+                    <div>line {e.line}</div>
+                    <div style={{ color: 'crimson' }}>- {e.old}</div>
+                    <div style={{ color: 'seagreen' }}>+ {e.new}</div>
+                  </div>
+                ))}
+                <p><b>Reason:</b> {proposal.reason}</p>
+                                <p style={{ fontSize: 11, opacity: 0.7 }}>{fixInfo}</p>
+              </div>
             )}
           </div>
         )}
@@ -149,5 +209,4 @@ function App() {
     </div>
   )
 }
-
 export default App
