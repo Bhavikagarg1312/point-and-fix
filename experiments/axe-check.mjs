@@ -19,7 +19,7 @@ const result = await page.evaluate(async () => {
 console.log(JSON.stringify(result, null, 2))
 
 const sizes = await page.evaluate(() =>
-  ['h1', 'h2', 'p', 'button'].map((t) => {
+  ['h1', 'h2', 'h3', 'p', 'button'].map((t) => {
     const el = document.querySelector(t)
     if (!el) return null
     const r = el.getBoundingClientRect()

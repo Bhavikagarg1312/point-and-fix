@@ -9,3 +9,8 @@ p01 (split: dev) - Today's Deals
 h2: galat = fontSize 12 aur colour #bbbbbb halka | rule = fontSize >= 14 and contrast >= 4.5
 p: galat = fontSize 10 aur colour #cccccc halka | rule = fontSize >= 14 and contrast >= 4.5
 button: galat = padding 2, fontSize 9, chhota | rule = height and width >= 24 px
+
+p02 (split: dev) - Product card
+h3: galat = fontSize 11 aur colour #aaaaaa halka | rule = fontSize >= 14 and contrast >= 4.5
+p: galat = fontSize 10 aur colour #bbbbbb halka | rule = fontSize >= 14 and contrast >= 4.5
+button: galat = padding 1, fontSize 8, chhota | rule = height and width >= 24 px
