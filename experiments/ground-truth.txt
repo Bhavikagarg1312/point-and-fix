@@ -26,3 +26,9 @@ h1: galat = fontSize 15 aur colour #c8c8c8 halka | rule = contrast >= 4.5
 hero p: galat = fontSize 11 aur colour #d0d0d0 halka | rule = fontSize >= 14 and contrast >= 4.5
 Get started button: galat = padding 2, fontSize 9, chhota | rule = height and width >= 24 px
 footer p: galat = fontSize 9 aur colour #cccccc halka | rule = fontSize >= 14 and contrast >= 4.5
+p05 (split: dev) - Pricing table (3 cards, no map)
+h2: galat = fontSize 14 aur colour #aaaaaa halka | rule = contrast >= 4.5
+h3 (Basic, Pro, Team): galat = fontSize 12 aur colour #b8b8b8 halka | rule = fontSize >= 14 and contrast >= 4.5
+price p (x3): galat = fontSize 11 aur colour #c4c4c4 halka | rule = fontSize >= 14 and contrast >= 4.5
+Select button (x3): galat = padding 2, fontSize 9, chhota | rule = height and width >= 24 px
+note p: galat = fontSize 9 aur colour #cccccc halka | rule = fontSize >= 14 and contrast >= 4.5

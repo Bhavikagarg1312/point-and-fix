@@ -2,6 +2,7 @@ import P01 from './pages/p01'
 import P02 from './pages/p02'
 import P03 from './pages/p03'
 import P04 from './pages/p04'
+import P05 from './pages/p05'
 
 function App() {
   const page = new URLSearchParams(window.location.search).get('page')
@@ -9,6 +10,7 @@ function App() {
   if (page === 'p02') return <P02 />
   if (page === 'p03') return <P03 />
   if (page === 'p04') return <P04 />
+  if (page === 'p05') return <P05 />
   return (
     <div style={{ background: 'white', color: 'black', minHeight: '100vh', padding: 8 }}>
       <h1>My Ugly Shop</h1>
