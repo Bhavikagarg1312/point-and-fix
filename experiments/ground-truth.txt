@@ -32,3 +32,10 @@ h3 (Basic, Pro, Team): galat = fontSize 12 aur colour #b8b8b8 halka | rule = fon
 price p (x3): galat = fontSize 11 aur colour #c4c4c4 halka | rule = fontSize >= 14 and contrast >= 4.5
 Select button (x3): galat = padding 2, fontSize 9, chhota | rule = height and width >= 24 px
 note p: galat = fontSize 9 aur colour #cccccc halka | rule = fontSize >= 14 and contrast >= 4.5
+p06 (split: test) - Summer Sale hero + features
+h1: galat = colour #dddddd halka | rule = contrast >= 4.5
+p (hero): galat = fontSize 11 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+button: galat = padding 1, fontSize 8 | rule = height and width >= 24 px
+h3 x3: galat = fontSize 10 aur colour #aaaaaa | rule = fontSize >= 14 and contrast >= 4.5
+p x3 (features + last): galat = fontSize 9 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
+a: galat = fontSize 10 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5

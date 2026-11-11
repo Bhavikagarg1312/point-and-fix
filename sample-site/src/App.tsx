@@ -1,4 +1,5 @@
 import P01 from './pages/p01'
+import P06 from './pages/p06'
 import P02 from './pages/p02'
 import P03 from './pages/p03'
 import P04 from './pages/p04'
@@ -7,6 +8,7 @@ import P05 from './pages/p05'
 function App() {
   const page = new URLSearchParams(window.location.search).get('page')
   if (page === 'p01') return <P01 />
+  if (page === 'p06') return <P06 />
   if (page === 'p02') return <P02 />
   if (page === 'p03') return <P03 />
   if (page === 'p04') return <P04 />
