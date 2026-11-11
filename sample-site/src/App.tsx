@@ -2,6 +2,8 @@ import P01 from './pages/p01'
 import P06 from './pages/p06'
 import P07 from './pages/p07'
 import P08 from './pages/p08'
+import P09 from './pages/p09'
+import P10 from './pages/p10'
 import P02 from './pages/p02'
 import P03 from './pages/p03'
 import P04 from './pages/p04'
@@ -13,6 +15,8 @@ function App() {
   if (page === 'p06') return <P06 />
   if (page === 'p07') return <P07 />
   if (page === 'p08') return <P08 />
+  if (page === 'p09') return <P09 />
+  if (page === 'p10') return <P10 />
   if (page === 'p02') return <P02 />
   if (page === 'p03') return <P03 />
   if (page === 'p04') return <P04 />

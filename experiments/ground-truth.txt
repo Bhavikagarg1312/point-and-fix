@@ -51,3 +51,16 @@ a x9: galat = fontSize 10 aur colour #bbbbbb | rule = fontSize >= 14 and contras
 p x2 (newsletter + copyright): galat = fontSize 9 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
 button: galat = padding 1, fontSize 8 | rule = height and width >= 24 px
 NOTE 11 Nov 2026 (before any test run): axe target-size also flagged the last link of p08 (p08.tsx:7:6). Rules for links are fontSize and contrast only, so it is not counted as a failure.
+p09 (split: test) - Testimonials
+h2: galat = fontSize 12 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+p x3 (reviews): galat = fontSize 10 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
+h3 x3 (names): galat = fontSize 10 aur colour #aaaaaa | rule = fontSize >= 14 and contrast >= 4.5
+button: galat = padding 1, fontSize 8 | rule = height and width >= 24 px
+p10 (split: test) - Settings
+h2 x2: galat = fontSize 13 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+p x4 (labels): galat = fontSize 10 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
+input x4: galat = padding 1, fontSize 9, chhota | rule = height and width >= 24 px
+button x2: galat = padding 1, fontSize 8 | rule = height and width >= 24 px
+h3: galat = fontSize 10 aur colour #aaaaaa | rule = fontSize >= 14 and contrast >= 4.5
+a: galat = fontSize 10 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+p x2 (help + last): galat = fontSize 9 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
