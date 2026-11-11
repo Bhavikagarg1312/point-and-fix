@@ -39,3 +39,15 @@ button: galat = padding 1, fontSize 8 | rule = height and width >= 24 px
 h3 x3: galat = fontSize 10 aur colour #aaaaaa | rule = fontSize >= 14 and contrast >= 4.5
 p x3 (features + last): galat = fontSize 9 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
 a: galat = fontSize 10 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+p07 (split: test) - Sign in form
+h2: galat = fontSize 13 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+p x2 (labels): galat = fontSize 10 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
+input x2: galat = padding 1, fontSize 9, chhota | rule = height and width >= 24 px
+button: galat = padding 1, fontSize 8 | rule = height and width >= 24 px
+a: galat = fontSize 10 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+p08 (split: test) - Footer
+h3 x3: galat = fontSize 10 aur colour #aaaaaa | rule = fontSize >= 14 and contrast >= 4.5
+a x9: galat = fontSize 10 aur colour #bbbbbb | rule = fontSize >= 14 and contrast >= 4.5
+p x2 (newsletter + copyright): galat = fontSize 9 aur colour #cccccc | rule = fontSize >= 14 and contrast >= 4.5
+button: galat = padding 1, fontSize 8 | rule = height and width >= 24 px
+NOTE 11 Nov 2026 (before any test run): axe target-size also flagged the last link of p08 (p08.tsx:7:6). Rules for links are fontSize and contrast only, so it is not counted as a failure.
