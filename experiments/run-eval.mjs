@@ -118,7 +118,7 @@ for (const el of cases) {
         }
       }
       rows.push(row)
-      fs.appendFileSync('results.jsonl', JSON.stringify({ ...row, split: 'dev', at: new Date().toISOString() }) + '\n')
+      fs.appendFileSync('results.jsonl', JSON.stringify({ ...row, split: ['p06','p07','p08','p09','p10'].includes(pageName) ? 'test' : 'dev', at: new Date().toISOString() }) + '\n')
       console.log(el.src, el.tag, mode, 'run' + run, 'status ' + status, row.pass ? 'PASS' : 'fail', row.tokens, row.err ?? '')
       await sleep(6000)
     }
