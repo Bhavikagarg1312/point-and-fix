@@ -30,6 +30,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [applied, setApplied] = useState(false)
   const [actionMsg, setActionMsg] = useState('')
+  const [page, setPage] = useState('')
 
   const PRESETS = [
     'font too small',
@@ -145,9 +146,9 @@ function App() {
       const res = await fetch(`${SERVER_URL}/health`, {
         headers: { 'x-pf-token': token.trim() },
       })
-      setStatus(res.ok ? 'connected ✅' : `server said: ${res.status}`)
+      setStatus(res.ok ? 'connected Ã¢Å“â€¦' : `server said: ${res.status}`)
     } catch {
-      setStatus('server not reachable ❌')
+      setStatus('server not reachable Ã¢ÂÅ’')
     }
   }
 
@@ -174,12 +175,16 @@ function App() {
     <div style={{ display: 'flex', width: '100vw', height: '100vh', fontFamily: 'sans-serif' }}>
       <iframe
         ref={frameRef}
-        src={SITE_ORIGIN}
+        src={page ? `${SITE_ORIGIN}/?page=${page}` : SITE_ORIGIN}
         title="sample-site"
         style={{ flex: 2, border: 'none' }}
       />
       <div style={{ flex: 1, padding: 16, borderLeft: '1px solid #ccc', textAlign: 'left' }}>
         <h2>Point-and-Fix</h2>
+        <select value={page} onChange={(e) => { setPage(e.target.value); setSelected(null); setProposal(null); setSnippet('') }} style={{ marginBottom: 8 }}>
+          <option value="">original page</option>
+          {['p01', 'p02', 'p03', 'p04', 'p05'].map((p) => (<option key={p} value={p}>{p}</option>))}
+        </select>
                 <div style={{ marginBottom: 12 }}>
           <input
             type="password"
