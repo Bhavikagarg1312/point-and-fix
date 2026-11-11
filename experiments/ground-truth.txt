@@ -1,0 +1,4 @@
+GROUND TRUTH (written before any model run), original page 369f6f6
+h1: galat = text bahut halka grey, white par padha nahi jaata | rule = contrast >= 4.5
+p: galat = colour #cccccc halka hai aur font 10 chhota hai | rule = contrast >= 4.5 and fontSize >= 14
+button: galat = sirf 17 px tall, click karna mushkil | rule = height and width >= 24 px
