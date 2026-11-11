@@ -2,3 +2,6 @@ GROUND TRUTH (written before any model run), original page 369f6f6
 h1: galat = text bahut halka grey, white par padha nahi jaata | rule = contrast >= 4.5
 p: galat = colour #cccccc halka hai aur font 10 chhota hai | rule = contrast >= 4.5 and fontSize >= 14
 button: galat = sirf 17 px tall, click karna mushkil | rule = height and width >= 24 px
+NOTE 11 Nov 2026 (added after axe-core run, original lines above unchanged):
+- h1 contrast fails only in dark colorScheme (colour rgb(243, 244, 246)). All axe checks use colorScheme dark.
+- Button measured 43 x 18 px. axe target-size does not flag it (spacing exemption), so size is measured with getBoundingClientRect: rule height and width >= 24 px.
