@@ -1,4 +1,8 @@
+import P01 from './pages/p01'
+
 function App() {
+  const page = new URLSearchParams(window.location.search).get('page')
+  if (page === 'p01') return <P01 />
   return (
     <div style={{ background: 'white', color: 'black', minHeight: '100vh', padding: 8 }}>
       <h1>My Ugly Shop</h1>

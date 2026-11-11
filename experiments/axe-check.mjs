@@ -19,12 +19,13 @@ const result = await page.evaluate(async () => {
 console.log(JSON.stringify(result, null, 2))
 
 const sizes = await page.evaluate(() =>
-  ['h1', 'p', 'button'].map((t) => {
+  ['h1', 'h2', 'p', 'button'].map((t) => {
     const el = document.querySelector(t)
+    if (!el) return null
     const r = el.getBoundingClientRect()
     const cs = getComputedStyle(el)
     return { tag: t, w: Math.round(r.width), h: Math.round(r.height), fontSize: cs.fontSize, color: cs.color }
   })
 )
-console.log(sizes)
+console.log(sizes.filter(Boolean))
 await browser.close()
