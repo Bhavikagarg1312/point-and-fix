@@ -106,6 +106,11 @@ function extractSnippet(code, line) {
   return { from, to, snippet: snippet.join('\n') }
 }
 
+function wholeFile(code) {
+  const lines = code.split(/\r?\n/)
+  const snippet = lines.map((l, i) => `${i + 1}: ${l}`).join('\n')
+  return { from: 1, to: lines.length, snippet }
+}
 app.post('/context', async (request, reply) => {
   const parsed = parseSrc(request.body?.src)
   if (!parsed) return reply.code(400).send({ error: 'bad src' })
@@ -139,7 +144,7 @@ app.post('/propose', async (request, reply) => {
 
   let ctx
   try {
-    ctx = extractSnippet(fs.readFileSync(full, 'utf8'), parsed.line)
+    ctx = body.mode === 'whole' ? wholeFile(fs.readFileSync(full, 'utf8')) : extractSnippet(fs.readFileSync(full, 'utf8'), parsed.line)
   } catch {
     return reply.code(422).send({ error: 'file could not be parsed' })
   }
