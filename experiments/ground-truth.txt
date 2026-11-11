@@ -19,3 +19,10 @@ h2: galat = fontSize 13 aur colour #b0b0b0 halka | rule = fontSize >= 14 and con
 p: galat = fontSize 10 aur colour #c0c0c0 halka | rule = fontSize >= 14 and contrast >= 4.5
 input: galat = fontSize 9, padding 1, chhota | rule = fontSize >= 14 and height and width >= 24 px
 button: galat = padding 2, fontSize 9, chhota | rule = height and width >= 24 px
+p04 (split: dev) - Navbar + hero (2 functions)
+a (nav links): galat = fontSize 10 aur colour #bbbbbb halka | rule = fontSize >= 14 and contrast >= 4.5
+Login button: galat = padding 1, fontSize 9, chhota | rule = height and width >= 24 px
+h1: galat = fontSize 15 aur colour #c8c8c8 halka | rule = contrast >= 4.5
+hero p: galat = fontSize 11 aur colour #d0d0d0 halka | rule = fontSize >= 14 and contrast >= 4.5
+Get started button: galat = padding 2, fontSize 9, chhota | rule = height and width >= 24 px
+footer p: galat = fontSize 9 aur colour #cccccc halka | rule = fontSize >= 14 and contrast >= 4.5
