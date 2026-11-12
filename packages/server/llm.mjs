@@ -14,11 +14,12 @@ export async function askLLM(messages) {
     body: JSON.stringify({
       model: MODEL,
       temperature: 0,
+      max_tokens: 1500,
       messages,
     }),
   })
 
-  if (!res.ok) throw new Error(`LLM error ${res.status}`)
+  if (!res.ok) { const e = new Error(`LLM error ${res.status}`); e.retryAfter = Number(res.headers.get('retry-after')) || null; throw e }
 
   const data = await res.json()
   return {

@@ -57,6 +57,7 @@ function reasons(e) {
 }
 
 async function propose(body) {
+  let last = {}
   for (let i = 0; i < 4; i++) {
     const res = await fetch(SERVER + '/propose', {
       method: 'POST',
@@ -64,10 +65,11 @@ async function propose(body) {
       body: JSON.stringify(body),
     })
     const data = await res.json().catch(() => ({}))
-    if (res.status === 502) { await sleep(8000); continue }
+    last = data
+    if (res.status === 502) { await sleep(Math.max(10, (data.retryAfter ?? 0) + 3) * 1000); continue }
     return { status: res.status, data }
   }
-  return { status: 502, data: {} }
+  return { status: 502, data: last }
 }
 
 function restore(rel) {
@@ -84,6 +86,12 @@ const cases = before.filter((e) => reasons(e).length > 0 && (!onlySrc || e.src.e
 console.log('Failing elements on ' + pageName + ': ' + cases.length)
 
 const rows = []
+const done = new Set(
+  fs.readFileSync('results.jsonl', 'utf8').split('\n').filter(Boolean)
+    .map((l) => JSON.parse(l))
+    .filter((r) => r.split === 'test' && r.status === 200)
+    .map((r) => r.src + '|' + r.mode + '|' + r.run)
+)
 for (const el of cases) {
   const rel = el.src.split(':')[0]
   const file = path.join(SITE_ROOT, rel)
@@ -93,6 +101,7 @@ for (const el of cases) {
 
   for (const mode of ['snippet', 'whole']) {
     for (let run = 1; run <= RUNS; run++) {
+      if (done.has(el.src + '|' + mode + '|' + run)) continue
       const body = {
         src: el.src, complaint, tag: el.tag, mode,
         styles: { fontSize: el.fontSize + 'px', color: el.color, backgroundColor: el.backgroundColor, padding: el.padding },
@@ -120,7 +129,7 @@ for (const el of cases) {
       rows.push(row)
       fs.appendFileSync('results.jsonl', JSON.stringify({ ...row, split: ['p06','p07','p08','p09','p10'].includes(pageName) ? 'test' : 'dev', at: new Date().toISOString() }) + '\n')
       console.log(el.src, el.tag, mode, 'run' + run, 'status ' + status, row.pass ? 'PASS' : 'fail', row.tokens, row.err ?? '')
-      await sleep(6000)
+      await sleep(mode === 'whole' ? 8000 : 4000)
     }
   }
 }

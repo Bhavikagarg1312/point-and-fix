@@ -161,7 +161,7 @@ app.post('/propose', async (request, reply) => {
   try {
     llm = await askLLM(messages)
   } catch (err) {
-    return reply.code(502).send({ error: String(err.message) })
+    return reply.code(502).send({ error: String(err.message), retryAfter: err.retryAfter ?? null })
   }
 
   let json
