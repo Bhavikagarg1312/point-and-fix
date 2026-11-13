@@ -177,7 +177,7 @@ app.post('/propose', async (request, reply) => {
   }
 
   const fileLines = fs.readFileSync(full, 'utf8').split(/\r?\n/)
-  const problems = checkEdits(check.data, ctx.from, ctx.to, fileLines)
+  const problems = checkEdits(check.data, ctx.from, ctx.to, fileLines, parsed.line)
   if (problems.length > 0) {
     return reply.code(422).send({ error: 'proposal rejected by validator', problems })
   }
@@ -216,7 +216,7 @@ app.post('/apply', async (request, reply) => {
     return reply.code(422).send({ error: 'file could not be parsed' })
   }
 
-  const problems = checkEdits(check.data, ctx.from, ctx.to, original.split(/\r?\n/))
+  const problems = checkEdits(check.data, ctx.from, ctx.to, original.split(/\r?\n/), parsed.line)
   if (problems.length > 0) {
     return reply.code(422).send({ error: 'apply rejected by validator', problems })
   }

@@ -1,12 +1,16 @@
 import { parse } from '@babel/parser'
 
-export function checkEdits(proposal, from, to, lines) {
+export function checkEdits(proposal, from, to, lines, targetLine = null) {
   const problems = []
   const seen = new Set()
 
   for (const e of proposal.edits) {
     if (e.line < from || e.line > to) {
       problems.push(`line ${e.line} is outside ${from}-${to}`)
+      continue
+    }
+    if (targetLine !== null && e.line !== Number(targetLine)) {
+      problems.push(`line ${e.line} is not the clicked line ${targetLine}`)
       continue
     }
     if (seen.has(e.line)) {
