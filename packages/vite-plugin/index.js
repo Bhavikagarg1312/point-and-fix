@@ -37,7 +37,6 @@ export default function pointAndFix() {
 
   return {
     name: 'point-and-fix',
-    apply: 'serve',
     enforce: 'pre',
 
     configResolved(config) {
