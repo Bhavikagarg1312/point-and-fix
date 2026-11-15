@@ -5,7 +5,7 @@ import MagicString from 'magic-string'
 
 const traverse = _traverse.default ?? _traverse
 
-const DASHBOARD_ORIGIN = 'http://localhost:5174'
+const DASHBOARD_ORIGIN = process.env.PF_DASHBOARD_ORIGIN ?? 'http://localhost:5174'
 
 const CLIENT_SCRIPT = `
 document.addEventListener('click', function (e) {
