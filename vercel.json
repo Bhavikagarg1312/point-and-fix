@@ -1,0 +1,10 @@
+{
+  "buildCommand": "node scripts/build-demo.mjs",
+  "outputDirectory": "public",
+  "functions": {
+    "api/*.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "sample-site/src/pages/**"
+    }
+  }
+}
