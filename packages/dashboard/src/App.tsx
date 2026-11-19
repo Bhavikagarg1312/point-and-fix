@@ -11,6 +11,7 @@ type Selection = {
 const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'http://localhost:5173/'
 const SITE_ORIGIN = new URL(SITE_URL, window.location.href).origin
 const SERVER_URL = import.meta.env.VITE_SERVER_URL ?? 'http://127.0.0.1:5175'
+const DEMO = import.meta.env.VITE_DEMO === '1'
 
 function App() {
   const frameRef = useRef<HTMLIFrameElement>(null)
@@ -31,7 +32,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [applied, setApplied] = useState(false)
   const [actionMsg, setActionMsg] = useState('')
-  const [page, setPage] = useState('')
+  const [page, setPage] = useState(DEMO ? 'd01' : '')
 
   const PRESETS = [
     'font too small',
@@ -115,7 +116,7 @@ function App() {
         return
       }
       setApplied(true)
-      setActionMsg(data.checkpoint ? 'Fix applied (checkpoint commit created)' : 'Fix applied')
+      setActionMsg(data.demo ? data.message : data.checkpoint ? 'Fix applied (checkpoint commit created)' : 'Fix applied')
     } catch {
       setActionMsg('server not reachable')
     }
@@ -181,12 +182,12 @@ function App() {
         style={{ flex: 2, border: 'none' }}
       />
       <div style={{ flex: 1, padding: 16, borderLeft: '1px solid #ccc', textAlign: 'left' }}>
-        <h2>Point-and-Fix</h2>
+        <h2>Point-and-Fix{DEMO ? ' (demo)' : ''}</h2>{DEMO && <p style={{ fontSize: 12 }}>Demo: Accept does not change any file.</p>}
         <select value={page} onChange={(e) => { setPage(e.target.value); setSelected(null); setProposal(null); setSnippet('') }} style={{ marginBottom: 8 }}>
-          <option value="">original page</option>
-          {['p01', 'p02', 'p03', 'p04', 'p05', 'd01'].map((p) => (<option key={p} value={p}>{p}</option>))}
+          {!DEMO && <option value="">original page</option>}
+          {(DEMO ? ['d01'] : ['p01', 'p02', 'p03', 'p04', 'p05', 'd01']).map((p) => (<option key={p} value={p}>{p}</option>))}
         </select>
-                <div style={{ marginBottom: 12 }}>
+                <div style={{ marginBottom: 12, display: DEMO ? 'none' : 'block' }}>
           <input
             type="password"
             placeholder="paste server token"
@@ -228,7 +229,7 @@ function App() {
               style={{ width: '90%', padding: 4 }}
             />
             <div style={{ marginTop: 8 }}>
-              <button onClick={getContext}>Get context</button>
+              {!DEMO && <button onClick={getContext}>Get context</button>}
               <button onClick={getFix} disabled={loading} style={{ marginLeft: 8 }}>
                 {loading ? 'thinking...' : 'Get fix'}
               </button>
@@ -254,7 +255,7 @@ function App() {
                                 <p style={{ fontSize: 11, opacity: 0.7 }}>{fixInfo}</p>
                 <div style={{ marginTop: 8 }}>
                   <button onClick={acceptFix} disabled={applied}>Accept</button>
-                  <button onClick={undoFix} style={{ marginLeft: 8 }}>Undo</button>
+                  {!DEMO && <button onClick={undoFix} style={{ marginLeft: 8 }}>Undo</button>}
                 </div>
                 {actionMsg && <p>{actionMsg}</p>}
               </div>
