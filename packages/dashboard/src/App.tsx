@@ -8,8 +8,9 @@ type Selection = {
   box: { x: number; y: number; width: number; height: number }
 }
 
-const SITE_ORIGIN = 'http://localhost:5173'
-const SERVER_URL = 'http://127.0.0.1:5175'
+const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'http://localhost:5173/'
+const SITE_ORIGIN = new URL(SITE_URL, window.location.href).origin
+const SERVER_URL = import.meta.env.VITE_SERVER_URL ?? 'http://127.0.0.1:5175'
 
 function App() {
   const frameRef = useRef<HTMLIFrameElement>(null)
@@ -175,7 +176,7 @@ function App() {
     <div style={{ display: 'flex', width: '100vw', height: '100vh', fontFamily: 'sans-serif' }}>
       <iframe
         ref={frameRef}
-        src={page ? `${SITE_ORIGIN}/?page=${page}` : SITE_ORIGIN}
+        src={page ? `${SITE_URL}?page=${page}` : SITE_URL}
         title="sample-site"
         style={{ flex: 2, border: 'none' }}
       />
@@ -183,7 +184,7 @@ function App() {
         <h2>Point-and-Fix</h2>
         <select value={page} onChange={(e) => { setPage(e.target.value); setSelected(null); setProposal(null); setSnippet('') }} style={{ marginBottom: 8 }}>
           <option value="">original page</option>
-          {['p01', 'p02', 'p03', 'p04', 'p05'].map((p) => (<option key={p} value={p}>{p}</option>))}
+          {['p01', 'p02', 'p03', 'p04', 'p05', 'd01'].map((p) => (<option key={p} value={p}>{p}</option>))}
         </select>
                 <div style={{ marginBottom: 12 }}>
           <input
