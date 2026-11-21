@@ -91,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               B.Tech Final-Year Project by <strong style={{ color: 'var(--text-primary)' }}>Bhavika Garg</strong>
             </p>
             <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '12px' }}>
-              Evaluated on 114 test cases with Groq Llama 3.3.
+              Evaluated on 114 test cases with Groq (openai/gpt-oss-20b).
             </p>
             <a
               href="https://github.com/Bhavikagarg1312/point-and-fix"

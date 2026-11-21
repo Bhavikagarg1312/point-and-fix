@@ -278,7 +278,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 {/* Actions */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
                   <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
-                    Tokens: <span style={{ color: 'var(--text-primary)' }}>742</span> • Latency: <span style={{ color: 'var(--text-primary)' }}>1.4s</span>
+                    Illustrative numbers, not a measurement
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
                     <button

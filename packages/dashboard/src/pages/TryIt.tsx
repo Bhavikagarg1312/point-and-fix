@@ -316,7 +316,7 @@ export const TryIt: React.FC = () => {
           setTotalLinesFromApi(data.totalLines)
         }
         setFixInfo(
-          `${data.model ?? 'llama-3.3-70b'} | tokens: ${data.usage?.total_tokens ?? '742'} | lines ${data.range?.from ?? 35}-${data.range?.to ?? 45}`
+          `${data.model ?? '-'} | tokens: ${data.usage?.total_tokens ?? '-'} | lines ${data.range?.from ?? '-'}-${data.range?.to ?? '-'}`
         )
       }
     } catch {
