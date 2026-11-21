@@ -1,4 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
+import {
+  PF_SANDBOX,
+  buildSrcDoc,
+  readFrameMessage,
+  precheckCode,
+  downloadText,
+} from '../lib/pasteFrame'
 
 type Selection = {
   src: string
@@ -128,11 +135,15 @@ export const TryIt: React.FC = () => {
 
   // Active loaded code for the sandbox
   const [currentCode, setCurrentCode] = useState<string>(SAMPLE_GENERATED_CODE)
+  const [fixedCode, setFixedCode] = useState<string | null>(null)
+  const [codeAtRequest, setCodeAtRequest] = useState<string>(SAMPLE_GENERATED_CODE)
   const [activeSourceMode, setActiveSourceMode] = useState<'sample' | 'custom'>('sample')
   const [isStubComponent, setIsStubComponent] = useState(true)
 
   // Preview & Selection states
-  const frameRef = useRef<HTMLIFrameElement>(null)
+  const iframeRef = useRef<HTMLIFrameElement>(null)
+  const sampleFrameRef = useRef<HTMLIFrameElement>(null)
+  const [frameError, setFrameError] = useState('')
   const [selected, setSelected] = useState<Selection | null>(null)
   const [page, setPage] = useState('d01') // Keep only d01 (Taskwise) for now
   const [viewMode, setViewMode] = useState<'before' | 'after'>('after')
@@ -150,6 +161,7 @@ export const TryIt: React.FC = () => {
   const [applied, setApplied] = useState(false)
   const [actionMsg, setActionMsg] = useState('')
   const [aiSeenRange, setAiSeenRange] = useState<{ from: number; to: number } | null>(null)
+  const [totalLinesFromApi, setTotalLinesFromApi] = useState<number | null>(null)
 
   const PRESETS = [
     'font too small',
@@ -162,62 +174,61 @@ export const TryIt: React.FC = () => {
   const codeByteLength = new TextEncoder().encode(pastedCode).length
   const isOverByteLimit = codeByteLength > MAX_CODE_BYTES
 
-  // TODO: /api/generate will be written by user. Stubbed for now behind a clear TODO.
+  // Generate tab: POST /api/generate { prompt }
   async function handleGenerate() {
     if (!promptInput.trim()) return
     setGenerating(true)
+    setFrameError('')
     try {
-      // Attempt call to POST /api/generate { prompt }
       const res = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ prompt: promptInput }),
       })
-      if (res.ok) {
-        const data = await res.json()
-        if (data.code) {
-          setCurrentCode(data.code)
-          setActiveSourceMode('custom')
-          setIsStubComponent(false)
-          setGenerating(false)
-          return
-        }
+      const data = await res.json().catch(() => null)
+      if (res.ok && data?.code) {
+        setCurrentCode(data.code)
+        setCodeAtRequest(data.code)
+        setActiveSourceMode('custom')
+        setIsStubComponent(false)
+        setSelected(null)
+        setProposal(null)
+        setFixedCode(null)
+        setGenerating(false)
+        return
       }
     } catch {
-      // Stub fallback: load hardcoded sample React component until endpoint is ready
-      console.info('Using stubbed sample component until /api/generate is ready.')
+      // on error keep stub
     }
 
-    // Fallback stub: show "Sample component (stub)", never present it as AI output
+    // on error keep stub:
     setCurrentCode(SAMPLE_GENERATED_CODE)
+    setCodeAtRequest(SAMPLE_GENERATED_CODE)
     setActiveSourceMode('custom')
     setIsStubComponent(true)
+    setSelected(null)
+    setProposal(null)
+    setFixedCode(null)
     setGenerating(false)
   }
 
   function handleLoadPastedCode() {
     setPasteError('')
-    if (isOverByteLimit) {
-      setPasteError('Code exceeds the 20 KB limit.')
-      return
-    }
-    if (!pastedCode.trim()) {
-      setPasteError('Please paste your React component code.')
-      return
-    }
-    // Verify react imports
-    if (!pastedCode.includes('react') && !pastedCode.includes('React')) {
-      setPasteError('Only react imports are supported.')
+    setFrameError('')
+    const err = precheckCode(pastedCode)
+    if (err) {
+      setPasteError(err)
       return
     }
     setCurrentCode(pastedCode)
+    setCodeAtRequest(pastedCode)
     setActiveSourceMode('custom')
     setIsStubComponent(false)
     setSelected(null)
     setProposal(null)
+    setFixedCode(null)
   }
 
-  // TODO: /api/propose endpoint integration
   async function getFix() {
     if (!selected || !complaint.trim()) return
     setProposal(null)
@@ -226,6 +237,59 @@ export const TryIt: React.FC = () => {
     setFixError('')
     setFixInfo('')
     setLoading(true)
+
+    if (activeSourceMode === 'custom') {
+      try {
+        const res = await fetch('/api/propose-paste', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            code: currentCode,
+            src: selected.src,
+            complaint,
+            tag: selected.tag,
+            styles: selected.styles,
+          }),
+        })
+        const data = await res.json().catch(() => null)
+        if (!res.ok) {
+          const errText = data?.error ?? (typeof data === 'string' ? data : `Error ${res.status}`)
+          setFixError(errText)
+          return
+        }
+        if (data) {
+          setProposal(data.proposal)
+          if (data.range) {
+            setAiSeenRange({ from: data.range.from, to: data.range.to })
+          }
+          if (data.totalLines) {
+            setTotalLinesFromApi(data.totalLines)
+          }
+          let nextFixed = data.fixedCode
+          if (!nextFixed && data.proposal?.edits) {
+            const lines = currentCode.split('\n')
+            for (const edit of data.proposal.edits) {
+              if (lines[edit.line - 1] && lines[edit.line - 1].includes(edit.old)) {
+                lines[edit.line - 1] = lines[edit.line - 1].replace(edit.old, edit.new)
+              }
+            }
+            nextFixed = lines.join('\n')
+          }
+          setFixedCode(nextFixed)
+          setCodeAtRequest(currentCode)
+          setFixInfo(
+            `${data.model ?? 'AI'} | tokens: ${data.usage?.total_tokens ?? '?'} | lines ${data.range?.from ?? '?'}-${data.range?.to ?? '?'}`
+          )
+        }
+      } catch (err: any) {
+        setFixError(err?.message || 'server not reachable')
+      } finally {
+        setLoading(false)
+      }
+      return
+    }
+
+    // Sample d01 keeps /api/propose
     try {
       const res = await fetch(`${SERVER_URL}/propose`, {
         method: 'POST',
@@ -247,6 +311,9 @@ export const TryIt: React.FC = () => {
         setProposal(data.proposal)
         if (data.range) {
           setAiSeenRange({ from: data.range.from, to: data.range.to })
+        }
+        if (data.totalLines) {
+          setTotalLinesFromApi(data.totalLines)
         }
         setFixInfo(
           `${data.model ?? 'llama-3.3-70b'} | tokens: ${data.usage?.total_tokens ?? '742'} | lines ${data.range?.from ?? 35}-${data.range?.to ?? 45}`
@@ -286,6 +353,22 @@ export const TryIt: React.FC = () => {
 
   async function acceptFix() {
     if (!selected || !proposal) return
+
+    if (activeSourceMode === 'custom') {
+      if (currentCode === codeAtRequest && fixedCode) {
+        setCurrentCode(fixedCode)
+        setApplied(true)
+        setActionMsg('Fix applied')
+      } else if (currentCode !== codeAtRequest) {
+        setActionMsg('Code changed since request; cannot apply')
+      } else {
+        setApplied(true)
+        setActionMsg('Fix applied')
+      }
+      return
+    }
+
+    // Sample d01 keeps /apply
     setActionMsg('applying...')
     try {
       const res = await fetch(`${SERVER_URL}/apply`, {
@@ -339,29 +422,42 @@ export const TryIt: React.FC = () => {
   }
 
   function handleDownloadFixedFile() {
-    let outputCode = currentCode
-    if (proposal && proposal.edits.length > 0) {
-      const lines = currentCode.split('\n')
-      for (const edit of proposal.edits) {
-        if (lines[edit.line - 1] && lines[edit.line - 1].includes(edit.old)) {
-          lines[edit.line - 1] = lines[edit.line - 1].replace(edit.old, edit.new)
-        }
-      }
-      outputCode = lines.join('\n')
-    }
-    const blob = new Blob([outputCode], { type: 'text/typescript' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = 'fixed-page.tsx'
-    a.click()
-    URL.revokeObjectURL(url)
+    downloadText('fixed.tsx', currentCode)
   }
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
+      // 1. Try reading message from our sandboxed paste iframe first
+      const frameMsg = readFrameMessage(event, iframeRef.current)
+      if (frameMsg) {
+        if (frameMsg.type === 'select') {
+          setSelected({
+            src: frameMsg.src,
+            tag: frameMsg.tag,
+            text: frameMsg.text,
+            styles: {
+              fontSize: frameMsg.styles.fontSize,
+              color: frameMsg.styles.color,
+              backgroundColor: frameMsg.styles.backgroundColor,
+              padding: frameMsg.styles.padding,
+            },
+            box: {
+              x: 0,
+              y: 0,
+              width: frameMsg.styles.width,
+              height: frameMsg.styles.height,
+            },
+          })
+          setFrameError('')
+        } else if (frameMsg.type === 'error') {
+          setFrameError(frameMsg.message)
+        }
+        return
+      }
+
+      // 2. Sample d01 listener
       if (event.origin !== SITE_ORIGIN) return
-      if (event.source !== frameRef.current?.contentWindow) return
+      if (event.source !== sampleFrameRef.current?.contentWindow) return
       if (event.data?.type !== 'pf:select') return
       setSelected(event.data as Selection)
     }
@@ -398,7 +494,7 @@ export const TryIt: React.FC = () => {
     : '-'
 
   // "What the AI saw" line count calculation from real API response
-  const totalPageLines = currentCode.split(/\r?\n/).length
+  const totalPageLines = totalLinesFromApi ?? currentCode.split(/\r?\n/).length
   const linesSent = aiSeenRange ? Math.max(1, aiSeenRange.to - aiSeenRange.from + 1) : null
 
   return (
@@ -426,7 +522,9 @@ export const TryIt: React.FC = () => {
                   setActiveSourceMode('sample')
                   setSelected(null)
                   setProposal(null)
+                  setFixedCode(null)
                   setSnippet('')
+                  setFrameError('')
                 }}
                 style={{
                   background: '#131b2e',
@@ -715,20 +813,40 @@ export const TryIt: React.FC = () => {
             </div>
 
             {/* Preview Frame */}
-            {/* TODO: Iframe sandbox logic for custom pasted/generated code will be plugged in by user here. */}
             <div style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column' }}>
-              <iframe
-                ref={frameRef}
-                src={page ? `${SITE_URL}?page=${page}` : SITE_URL}
-                title="sample-site"
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  minHeight: '620px',
-                  border: 'none',
-                  background: '#ffffff',
-                }}
-              />
+              {frameError && (
+                <div style={{ padding: '10px 14px', background: '#fef2f2', color: '#b91c1c', borderBottom: '1px solid #fecaca', fontSize: '12px', fontFamily: 'monospace' }}>
+                  Preview error: {frameError}
+                </div>
+              )}
+              {activeSourceMode === 'custom' ? (
+                <iframe
+                  ref={iframeRef}
+                  sandbox={PF_SANDBOX}
+                  srcDoc={buildSrcDoc(currentCode)}
+                  title="paste-preview"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    minHeight: '620px',
+                    border: 'none',
+                    background: '#ffffff',
+                  }}
+                />
+              ) : (
+                <iframe
+                  ref={sampleFrameRef}
+                  src={page ? `${SITE_URL}?page=${page}` : SITE_URL}
+                  title="sample-site"
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    minHeight: '620px',
+                    border: 'none',
+                    background: '#ffffff',
+                  }}
+                />
+              )}
             </div>
           </div>
 
@@ -1001,6 +1119,7 @@ export const TryIt: React.FC = () => {
                     className="btn btn-secondary btn-sm"
                     onClick={() => {
                       setProposal(null)
+                      setFixedCode(null)
                       setActionMsg('Proposal discarded')
                     }}
                   >
