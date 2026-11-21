@@ -11,7 +11,7 @@ export const About: React.FC = () => {
           About Point-and-Fix
         </h1>
         <p style={{ color: '#94a3b8', fontSize: '18px', maxWidth: '600px', margin: '0 auto 40px' }}>
-          A B.Tech final-year project by <strong>Bhavika Garg</strong> exploring deterministic, AST-guided UI bug repair for LLM-generated React websites.
+          A B.Tech final-year project by <strong>Bhavika Garg</strong>. Fixes the last 10% of UI problems in AI-generated React websites with targeted one-line fixes validated by code (schema, clicked line only, parse check).
         </p>
 
         <div className="card" style={{ textAlign: 'left', marginBottom: '24px' }}>

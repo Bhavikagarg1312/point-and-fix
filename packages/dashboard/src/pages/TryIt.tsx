@@ -392,7 +392,7 @@ export const TryIt: React.FC = () => {
                       disabled={loading || !complaint.trim()}
                       style={{ flex: 1 }}
                     >
-                      {loading ? 'Analyzing with AST...' : 'Get Fix'}
+                      {loading ? 'Generating fix...' : 'Get Fix'}
                     </button>
                   </div>
                 </div>
@@ -423,7 +423,7 @@ export const TryIt: React.FC = () => {
                         Step 3: Suggested Fix
                       </span>
                       <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
-                        AST Verified
+                        Validated by code
                       </span>
                     </div>
 

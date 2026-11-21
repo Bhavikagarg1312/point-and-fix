@@ -46,7 +46,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <span style={{ fontWeight: 700, fontSize: '16px', color: '#f8fafc' }}>Point-and-Fix</span>
             </div>
             <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.5, maxWidth: '300px' }}>
-              Surgical one-line UI fixes for AI-generated React websites. AST-validated, contrast-checked, and token-efficient.
+              Surgical one-line UI fixes for AI-generated React websites. Validated by code (schema, clicked line only, parse check).
             </p>
           </div>
 
@@ -58,7 +58,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 { id: 'home', label: 'Home' },
                 { id: 'try-it', label: 'Try it' },
                 { id: 'results', label: 'Results & Benchmarks' },
-                { id: 'safety', label: 'Safety & AST Validator' },
+                { id: 'safety', label: 'Safety & Validator' },
                 { id: 'about', label: 'About & Future Work' },
               ].map((item) => (
                 <li key={item.id}>
@@ -131,7 +131,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div style={{ display: 'flex', gap: '16px' }}>
             <span>Single-line diff engine</span>
             <span>•</span>
-            <span>AST validator verified</span>
+            <span>Validated by code (schema, clicked line only, parse check)</span>
           </div>
         </div>
       </div>

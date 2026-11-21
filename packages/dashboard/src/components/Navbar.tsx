@@ -88,9 +88,6 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
             >
               Point-and-Fix
             </span>
-            <span className="badge badge-indigo" style={{ padding: '2px 7px', fontSize: '11px' }}>
-              v0.9
-            </span>
           </div>
         </div>
 

@@ -66,8 +66,8 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               lineHeight: 1.6,
             }}
           >
-            AI generators get the layout 90% right, but leave behind broken contrast, microscopic fonts, and cramped spacing.
-            Point-and-Fix pinpoints the clicked element, extracts its bounded AST context, and generates verified, surgical one-line fixes.
+            AI built your website, but small UI problems remain: font too small, low contrast, cramped spacing.
+            Click an element, describe the problem, and get a one-line fix validated by code (schema, clicked line only, parse check).
           </p>
 
           {/* Action Buttons */}
@@ -139,7 +139,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
-                  AST Engine Active
+                  Validator Active
                 </span>
               </div>
             </div>
@@ -279,7 +279,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                       Step 3: Surgical Diff & Validation
                     </span>
                     <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
-                      AST Verified (1 line)
+                      Validated by code (schema, clicked line only, parse check)
                     </span>
                   </div>
 
@@ -395,7 +395,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 Fix Pass Rate
               </div>
               <div style={{ fontSize: '13px', color: '#94a3b8' }}>
-                54 of 57 surgical fixes passed strict AST checks
+                54 of 57 snippet fixes passed validator
               </div>
             </div>
 
@@ -589,10 +589,10 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 Fix and download
               </h3>
               <p style={{ color: '#94a3b8', fontSize: '15px', lineHeight: 1.6, marginBottom: '20px' }}>
-                Review a clean before/after diff verified by AST parsing, contrast checks, and safety rules. Accept the proposal and download your patched file.
+                Review a clean before/after diff validated by code (schema, clicked line only, parse check). Accept the proposal and download your patched file.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                <span className="badge badge-emerald" style={{ fontSize: '11px' }}>AST schema verified</span>
+                <span className="badge badge-emerald" style={{ fontSize: '11px' }}>Validated by code</span>
                 <span className="badge badge-emerald" style={{ fontSize: '11px' }}>One-click export</span>
               </div>
             </div>
@@ -653,7 +653,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span style={{ color: '#ef4444', fontWeight: 'bold' }}>✕</span>
-                  <span>No AST verification: easily produces unparsable code and runtime syntax errors.</span>
+                  <span>No code validator: can alter unrelated lines or produce code that fails to parse.</span>
                 </li>
               </ul>
             </div>
@@ -681,11 +681,11 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span style={{ color: '#10b981', fontWeight: 'bold' }}>✓</span>
-                  <span>27% token reduction: passes only ~11 lines of AST context to Groq.</span>
+                  <span>27% fewer tokens: passes only ~11 lines of context to Groq.</span>
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span style={{ color: '#10b981', fontWeight: 'bold' }}>✓</span>
-                  <span>Strict schema & Babel parser validator: guarantees modified file compiles.</span>
+                  <span>Validated by code: strict schema, clicked line only, old text found, file parses.</span>
                 </li>
               </ul>
             </div>

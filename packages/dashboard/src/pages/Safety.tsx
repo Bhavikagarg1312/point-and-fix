@@ -8,10 +8,10 @@ export const Safety: React.FC = () => {
           Deterministic Guardrails
         </span>
         <h1 style={{ fontSize: '38px', fontWeight: 800, color: '#f8fafc', marginBottom: '16px' }}>
-          Safety & AST Validator
+          Safety & Validator
         </h1>
         <p style={{ color: '#94a3b8', fontSize: '18px', maxWidth: '640px', margin: '0 auto 40px' }}>
-          Strict syntactic and architectural boundaries preventing AI hallucinations and code degradation.
+          Validator rules and safety checks: validated by code (schema, clicked line only, parse check).
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', textAlign: 'left', marginBottom: '40px' }}>
