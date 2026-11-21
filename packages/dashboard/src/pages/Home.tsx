@@ -138,6 +138,9 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 </span>
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
+                <span className="badge badge-amber" style={{ fontSize: '11px' }}>
+                  Illustrative example
+                </span>
                 <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
                   Validator Active
                 </span>
@@ -274,10 +277,15 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                    <span style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', fontWeight: 600 }}>
-                      Step 3: Surgical Diff & Validation
-                    </span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#64748b', fontWeight: 600 }}>
+                        Step 3: Surgical Diff & Validation
+                      </span>
+                      <span className="badge badge-amber" style={{ fontSize: '11px' }}>
+                        Illustrative example
+                      </span>
+                    </div>
                     <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
                       Validated by code (schema, clicked line only, parse check)
                     </span>
@@ -681,7 +689,7 @@ export const Home: React.FC<HomeProps> = ({ onNavigate }) => {
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span style={{ color: '#10b981', fontWeight: 'bold' }}>✓</span>
-                  <span>27% fewer tokens: passes only ~11 lines of context to Groq.</span>
+                  <span>On average 27% fewer tokens (805 vs 1,101, 114-case benchmark).</span>
                 </li>
                 <li style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                   <span style={{ color: '#10b981', fontWeight: 'bold' }}>✓</span>
