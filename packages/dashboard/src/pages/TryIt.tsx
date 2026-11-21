@@ -498,23 +498,23 @@ export const TryIt: React.FC = () => {
   const linesSent = aiSeenRange ? Math.max(1, aiSeenRange.to - aiSeenRange.from + 1) : null
 
   return (
-    <div style={{ padding: '28px 0', minHeight: 'calc(100vh - 160px)' }}>
+    <div style={{ padding: '32px 0 64px', minHeight: 'calc(100vh - 160px)' }}>
       <div className="container" style={{ maxWidth: '1440px' }}>
         {/* Top Header & Two Tabs */}
         <div style={{ marginBottom: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', marginBottom: '16px' }}>
             <div>
-              <h1 style={{ fontSize: '28px', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.02em', marginBottom: '4px' }}>
+              <h1 style={{ fontSize: '32px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-serif)', letterSpacing: '-0.02em', marginBottom: '6px' }}>
                 Try Point-and-Fix
               </h1>
-              <p style={{ fontSize: '14px', color: '#94a3b8' }}>
+              <p style={{ fontSize: '15px', color: 'var(--text-secondary)' }}>
                 Fix the last 10% of UI problems in AI-generated React websites with precision one-line diffs.
               </p>
             </div>
 
             {/* Sample sites dropdown: keep only d01 (Taskwise) */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <label style={{ fontSize: '13px', color: '#94a3b8' }}>Sample site:</label>
+              <label style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>Sample site:</label>
               <select
                 value={page}
                 onChange={(e) => {
@@ -527,10 +527,10 @@ export const TryIt: React.FC = () => {
                   setFrameError('')
                 }}
                 style={{
-                  background: '#131b2e',
-                  color: '#f8fafc',
-                  border: '1px solid rgba(255, 255, 255, 0.15)',
-                  borderRadius: '6px',
+                  background: 'var(--bg-surface)',
+                  color: 'var(--text-primary)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: 'var(--radius-sm)',
                   padding: '6px 12px',
                   fontSize: '13px',
                 }}
@@ -545,18 +545,18 @@ export const TryIt: React.FC = () => {
             style={{
               display: 'flex',
               gap: '8px',
-              borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+              borderBottom: '1px solid var(--border-color)',
               paddingBottom: '12px',
             }}
           >
             <button
               onClick={() => setActiveTab('generate')}
               style={{
-                background: activeTab === 'generate' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
-                color: activeTab === 'generate' ? '#f8fafc' : '#94a3b8',
-                border: activeTab === 'generate' ? '1px solid rgba(99, 102, 241, 0.35)' : '1px solid transparent',
-                borderRadius: '8px',
-                padding: '8px 18px',
+                background: activeTab === 'generate' ? 'var(--color-accent-subtle)' : 'transparent',
+                color: activeTab === 'generate' ? 'var(--color-accent)' : 'var(--text-secondary)',
+                border: activeTab === 'generate' ? '1px solid var(--color-accent-border)' : '1px solid transparent',
+                borderRadius: 'var(--radius-sm)',
+                padding: '8px 16px',
                 fontSize: '14px',
                 fontWeight: activeTab === 'generate' ? 600 : 500,
                 cursor: 'pointer',
@@ -574,11 +574,11 @@ export const TryIt: React.FC = () => {
             <button
               onClick={() => setActiveTab('paste')}
               style={{
-                background: activeTab === 'paste' ? 'rgba(99, 102, 241, 0.15)' : 'transparent',
-                color: activeTab === 'paste' ? '#f8fafc' : '#94a3b8',
-                border: activeTab === 'paste' ? '1px solid rgba(99, 102, 241, 0.35)' : '1px solid transparent',
-                borderRadius: '8px',
-                padding: '8px 18px',
+                background: activeTab === 'paste' ? 'var(--color-accent-subtle)' : 'transparent',
+                color: activeTab === 'paste' ? 'var(--color-accent)' : 'var(--text-secondary)',
+                border: activeTab === 'paste' ? '1px solid var(--color-accent-border)' : '1px solid transparent',
+                borderRadius: 'var(--radius-sm)',
+                padding: '8px 16px',
                 fontSize: '14px',
                 fontWeight: activeTab === 'paste' ? 600 : 500,
                 cursor: 'pointer',
@@ -593,18 +593,18 @@ export const TryIt: React.FC = () => {
         {activeTab === 'generate' && (
           <div
             style={{
-              background: '#0d1322',
-              borderRadius: '12px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--bg-surface)',
+              borderRadius: 'var(--radius-md)',
+              border: '1px solid var(--border-color)',
               padding: '20px',
               marginBottom: '24px',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-              <label style={{ fontSize: '14px', fontWeight: 600, color: '#f8fafc' }}>
+              <label style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
                 Describe your website
               </label>
-              <span style={{ fontSize: '12px', color: '#f59e0b', fontStyle: 'italic' }}>
+              <span style={{ fontSize: '12px', color: 'var(--color-amber-text)' }}>
                 Demo feature, not evaluated.
               </span>
             </div>
@@ -612,15 +612,15 @@ export const TryIt: React.FC = () => {
               <input
                 value={promptInput}
                 onChange={(e) => setPromptInput(e.target.value)}
-                placeholder="Describe your website (e.g. A minimalist dark dashboard for analytics with action buttons)"
+                placeholder="Describe your website (e.g. A minimalist dashboard for analytics with action buttons)"
                 style={{
                   flex: 1,
                   minWidth: '280px',
-                  background: '#090d16',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  borderRadius: '8px',
+                  background: 'var(--bg-canvas)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: 'var(--radius-sm)',
                   padding: '10px 14px',
-                  color: '#f8fafc',
+                  color: 'var(--text-primary)',
                   fontSize: '14px',
                 }}
                 onKeyDown={(e) => {
@@ -640,7 +640,7 @@ export const TryIt: React.FC = () => {
                 <span className="badge badge-amber" style={{ fontSize: '11px' }}>
                   Sample component (stub)
                 </span>
-                <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+                <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
                   Loaded hardcoded sample component until /api/generate endpoint is connected.
                 </span>
               </div>
@@ -652,22 +652,22 @@ export const TryIt: React.FC = () => {
         {activeTab === 'paste' && (
           <div
             style={{
-              background: '#0d1322',
-              borderRadius: '12px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--bg-surface)',
+              borderRadius: 'var(--radius-md)',
+              border: '1px solid var(--border-color)',
               padding: '20px',
               marginBottom: '24px',
             }}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-              <label style={{ fontSize: '14px', fontWeight: 600, color: '#f8fafc' }}>
+              <label style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
                 Paste React page code
               </label>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '12px', color: isOverByteLimit ? '#ef4444' : '#94a3b8' }}>
+                <span style={{ fontSize: '12px', color: isOverByteLimit ? 'var(--color-danger-text)' : 'var(--text-secondary)' }}>
                   {codeByteLength.toLocaleString()} / 20,480 bytes ({Math.round((codeByteLength / MAX_CODE_BYTES) * 100)}%)
                 </span>
-                <span className="badge badge-indigo" style={{ fontSize: '11px' }}>
+                <span className="badge badge-neutral" style={{ fontSize: '11px' }}>
                   20 KB limit
                 </span>
               </div>
@@ -675,7 +675,7 @@ export const TryIt: React.FC = () => {
 
             {/* Clear Guidance Messages */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '12px' }}>
-              <span className="badge badge-cyan" style={{ fontSize: '12px' }}>
+              <span className="badge badge-neutral" style={{ fontSize: '12px' }}>
                 Only react imports are supported
               </span>
               <span className="badge badge-amber" style={{ fontSize: '12px' }}>
@@ -690,11 +690,11 @@ export const TryIt: React.FC = () => {
               rows={6}
               style={{
                 width: '100%',
-                background: '#090d16',
-                border: isOverByteLimit ? '1px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.12)',
-                borderRadius: '8px',
+                background: 'var(--bg-surface)',
+                border: isOverByteLimit ? '1px solid var(--color-danger-border)' : '1px solid var(--border-color)',
+                borderRadius: 'var(--radius-sm)',
                 padding: '12px',
-                color: '#f8fafc',
+                color: 'var(--text-primary)',
                 fontSize: '13px',
                 fontFamily: 'var(--font-mono)',
                 resize: 'vertical',
@@ -703,7 +703,7 @@ export const TryIt: React.FC = () => {
             />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-              <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+              <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
                 Pasted code is sent to Groq to generate a fix.
               </span>
               <div style={{ display: 'flex', gap: '8px' }}>
@@ -722,7 +722,7 @@ export const TryIt: React.FC = () => {
                 </button>
               </div>
             </div>
-            {pasteError && <p style={{ color: '#ef4444', fontSize: '13px', marginTop: '8px' }}>{pasteError}</p>}
+            {pasteError && <p style={{ color: 'var(--color-danger-text)', fontSize: '13px', marginTop: '8px' }}>{pasteError}</p>}
           </div>
         )}
 
@@ -731,10 +731,10 @@ export const TryIt: React.FC = () => {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
-            gap: '24px',
-            background: '#090d16',
-            borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            gap: '0',
+            background: 'var(--bg-surface)',
+            borderRadius: 'var(--radius-md)',
+            border: '1px solid var(--border-color)',
             overflow: 'hidden',
           }}
         >
@@ -742,8 +742,8 @@ export const TryIt: React.FC = () => {
           <div
             id="pf-preview"
             style={{
-              background: '#0b101c',
-              borderRight: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--bg-canvas)',
+              borderRight: '1px solid var(--border-color)',
               display: 'flex',
               flexDirection: 'column',
               minHeight: '680px',
@@ -756,26 +756,24 @@ export const TryIt: React.FC = () => {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 padding: '12px 16px',
-                background: '#090d18',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                background: 'var(--bg-subtle)',
+                borderBottom: '1px solid var(--border-color)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444' }} />
-                <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }} />
-                <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }} />
-                <span style={{ color: '#94a3b8', fontSize: '13px', marginLeft: '8px', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ color: 'var(--text-secondary)', fontSize: '13px', fontFamily: 'var(--font-mono)' }}>
                   {activeSourceMode === 'sample' ? `sample-site: ${page}` : (isStubComponent ? 'Sample component (stub)' : 'custom-preview.tsx')}
                 </span>
               </div>
 
               {/* Before/After Toggle */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '12px', color: '#64748b' }}>View:</span>
+                <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>View:</span>
                 <div
                   style={{
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    borderRadius: '6px',
+                    background: 'var(--bg-surface)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: 'var(--radius-sm)',
                     padding: '2px',
                     display: 'flex',
                   }}
@@ -783,12 +781,12 @@ export const TryIt: React.FC = () => {
                   <button
                     onClick={() => setViewMode('before')}
                     style={{
-                      background: viewMode === 'before' ? '#334155' : 'transparent',
-                      color: viewMode === 'before' ? '#f8fafc' : '#94a3b8',
+                      background: viewMode === 'before' ? 'var(--color-accent)' : 'transparent',
+                      color: viewMode === 'before' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
                       border: 'none',
-                      borderRadius: '4px',
-                      padding: '4px 8px',
-                      fontSize: '11px',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '4px 10px',
+                      fontSize: '12px',
                       cursor: 'pointer',
                     }}
                   >
@@ -797,12 +795,12 @@ export const TryIt: React.FC = () => {
                   <button
                     onClick={() => setViewMode('after')}
                     style={{
-                      background: viewMode === 'after' ? '#6366f1' : 'transparent',
-                      color: viewMode === 'after' ? '#ffffff' : '#94a3b8',
+                      background: viewMode === 'after' ? 'var(--color-accent)' : 'transparent',
+                      color: viewMode === 'after' ? 'var(--text-on-accent)' : 'var(--text-secondary)',
                       border: 'none',
-                      borderRadius: '4px',
-                      padding: '4px 8px',
-                      fontSize: '11px',
+                      borderRadius: 'var(--radius-sm)',
+                      padding: '4px 10px',
+                      fontSize: '12px',
                       cursor: 'pointer',
                     }}
                   >
@@ -815,7 +813,7 @@ export const TryIt: React.FC = () => {
             {/* Preview Frame */}
             <div style={{ flex: 1, position: 'relative', display: 'flex', flexDirection: 'column' }}>
               {frameError && (
-                <div style={{ padding: '10px 14px', background: '#fef2f2', color: '#b91c1c', borderBottom: '1px solid #fecaca', fontSize: '12px', fontFamily: 'monospace' }}>
+                <div style={{ padding: '10px 14px', background: 'var(--color-danger-bg)', color: 'var(--color-danger-text)', borderBottom: '1px solid var(--color-danger-border)', fontSize: '12px', fontFamily: 'monospace' }}>
                   Preview error: {frameError}
                 </div>
               )}
@@ -854,17 +852,17 @@ export const TryIt: React.FC = () => {
           <div
             style={{
               padding: '24px',
-              background: '#0d1322',
+              background: 'var(--bg-canvas)',
               overflowY: 'auto',
               maxHeight: '760px',
               display: 'flex',
               flexDirection: 'column',
-              gap: '20px',
+              gap: '16px',
             }}
           >
             {/* Server Connection Token (when not DEMO) */}
             {!DEMO && (
-              <div style={{ padding: '12px', background: '#131b2e', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ padding: '12px', background: 'var(--bg-surface)', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <input
                     type="password"
@@ -874,10 +872,10 @@ export const TryIt: React.FC = () => {
                     style={{
                       flex: 1,
                       padding: '8px 12px',
-                      background: '#0a0e1a',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      borderRadius: '6px',
-                      color: '#fff',
+                      background: 'var(--bg-canvas)',
+                      border: '1px solid var(--border-color)',
+                      borderRadius: 'var(--radius-sm)',
+                      color: 'var(--text-primary)',
                       fontSize: '13px',
                     }}
                   />
@@ -885,27 +883,27 @@ export const TryIt: React.FC = () => {
                     Connect
                   </button>
                 </div>
-                {status && <p style={{ fontSize: '12px', marginTop: '6px', color: '#94a3b8' }}>{status}</p>}
+                {status && <p style={{ fontSize: '12px', marginTop: '6px', color: 'var(--text-secondary)' }}>{status}</p>}
               </div>
             )}
 
             {/* "What the AI saw" Context Bar */}
             <div
               style={{
-                background: 'rgba(99, 102, 241, 0.08)',
-                border: '1px solid rgba(99, 102, 241, 0.25)',
-                borderRadius: '8px',
+                background: 'var(--bg-subtle)',
+                border: '1px solid var(--border-color)',
+                borderRadius: 'var(--radius-sm)',
                 padding: '10px 14px',
                 display: 'flex',
                 alignItems: 'center',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#818cf8" strokeWidth="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" strokeWidth="2">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
                   <circle cx="12" cy="12" r="3" />
                 </svg>
-                <span style={{ fontSize: '13px', color: '#f8fafc', fontWeight: 600 }}>
+                <span style={{ fontSize: '13px', color: 'var(--text-primary)', fontWeight: 600 }}>
                   What the AI saw: {linesSent !== null ? `${linesSent} of ${totalPageLines}` : `- of ${totalPageLines}`} lines
                 </span>
               </div>
@@ -914,52 +912,52 @@ export const TryIt: React.FC = () => {
             {/* Step 1: Selected element */}
             <div
               style={{
-                background: '#131b2e',
+                background: 'var(--bg-surface)',
                 padding: '16px',
-                borderRadius: '10px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border-color)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#818cf8', textTransform: 'uppercase' }}>
+                <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-serif)' }}>
                   1 Selected element
                 </span>
                 {selected ? (
-                  <span className="badge badge-indigo" style={{ fontSize: '11px' }}>
+                  <span className="badge badge-neutral" style={{ fontSize: '11px' }}>
                     &lt;{selected.tag}&gt;
                   </span>
                 ) : (
-                  <span style={{ fontSize: '12px', color: '#64748b' }}>Waiting for click</span>
+                  <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>Waiting for click</span>
                 )}
               </div>
 
               {!selected ? (
-                <div style={{ color: '#94a3b8', fontSize: '13px', textAlign: 'center', padding: '16px 0' }}>
+                <div style={{ color: 'var(--text-secondary)', fontSize: '13px', textAlign: 'center', padding: '16px 0' }}>
                   Click an element in the site preview on the left to inspect it.
                 </div>
               ) : (
-                <div style={{ fontSize: '13px', color: '#94a3b8', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <div style={{ fontSize: '13px', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <div>
-                    <strong style={{ color: '#f8fafc' }}>Source:</strong>{' '}
+                    <strong style={{ color: 'var(--text-primary)' }}>Source:</strong>{' '}
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{location}</span>
                   </div>
                   {selected.text && (
                     <div>
-                      <strong style={{ color: '#f8fafc' }}>Text:</strong> "{selected.text}"
+                      <strong style={{ color: 'var(--text-primary)' }}>Text:</strong> "{selected.text}"
                     </div>
                   )}
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
-                    <div style={{ background: 'rgba(0,0,0,0.25)', padding: '6px 8px', borderRadius: '4px' }}>
-                      Font size: <span style={{ color: '#f8fafc' }}>{selected.styles.fontSize}</span>
+                    <div style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-color)', padding: '6px 8px', borderRadius: 'var(--radius-sm)' }}>
+                      Font size: <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{selected.styles.fontSize}</span>
                     </div>
-                    <div style={{ background: 'rgba(0,0,0,0.25)', padding: '6px 8px', borderRadius: '4px' }}>
-                      Color: <span style={{ color: '#f8fafc' }}>{selected.styles.color}</span>
+                    <div style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-color)', padding: '6px 8px', borderRadius: 'var(--radius-sm)' }}>
+                      Color: <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{selected.styles.color}</span>
                     </div>
-                    <div style={{ background: 'rgba(0,0,0,0.25)', padding: '6px 8px', borderRadius: '4px' }}>
-                      Background: <span style={{ color: '#f8fafc' }}>{selected.styles.backgroundColor || 'none'}</span>
+                    <div style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-color)', padding: '6px 8px', borderRadius: 'var(--radius-sm)' }}>
+                      Background: <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{selected.styles.backgroundColor || 'none'}</span>
                     </div>
-                    <div style={{ background: 'rgba(0,0,0,0.25)', padding: '6px 8px', borderRadius: '4px' }}>
-                      Size: <span style={{ color: '#f8fafc' }}>{Math.round(selected.box.width)}×{Math.round(selected.box.height)}px</span>
+                    <div style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border-color)', padding: '6px 8px', borderRadius: 'var(--radius-sm)' }}>
+                      Size: <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{Math.round(selected.box.width)}×{Math.round(selected.box.height)}px</span>
                     </div>
                   </div>
                 </div>
@@ -969,13 +967,13 @@ export const TryIt: React.FC = () => {
             {/* Step 2: What is wrong */}
             <div
               style={{
-                background: '#131b2e',
+                background: 'var(--bg-surface)',
                 padding: '16px',
-                borderRadius: '10px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border-color)',
               }}
             >
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#06b6d4', textTransform: 'uppercase', marginBottom: '10px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-serif)', marginBottom: '10px' }}>
                 2 What is wrong
               </div>
 
@@ -986,12 +984,13 @@ export const TryIt: React.FC = () => {
                     key={p}
                     onClick={() => setComplaint(p)}
                     style={{
-                      background: complaint === p ? 'rgba(6, 182, 212, 0.25)' : 'rgba(255, 255, 255, 0.05)',
-                      color: complaint === p ? '#67e8f9' : '#cbd5e1',
-                      border: complaint === p ? '1px solid rgba(6, 182, 212, 0.4)' : '1px solid rgba(255, 255, 255, 0.1)',
+                      background: complaint === p ? 'var(--color-accent-subtle)' : 'var(--bg-subtle)',
+                      color: complaint === p ? 'var(--color-accent)' : 'var(--text-secondary)',
+                      border: complaint === p ? '1px solid var(--color-accent-border)' : '1px solid var(--border-color)',
                       padding: '5px 10px',
-                      borderRadius: '6px',
+                      borderRadius: 'var(--radius-sm)',
                       fontSize: '12px',
+                      fontWeight: complaint === p ? 600 : 400,
                       cursor: 'pointer',
                     }}
                   >
@@ -1007,10 +1006,10 @@ export const TryIt: React.FC = () => {
                 style={{
                   width: '100%',
                   padding: '8px 12px',
-                  background: '#0a0e1a',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  borderRadius: '6px',
-                  color: '#fff',
+                  background: 'var(--bg-canvas)',
+                  border: '1px solid var(--border-color)',
+                  borderRadius: 'var(--radius-sm)',
+                  color: 'var(--text-primary)',
                   fontSize: '13px',
                   marginBottom: '10px',
                 }}
@@ -1032,16 +1031,17 @@ export const TryIt: React.FC = () => {
                 </button>
               </div>
 
-              {ctxError && <p style={{ color: '#ef4444', fontSize: '13px', marginTop: '6px' }}>Error: {ctxError}</p>}
+              {ctxError && <p style={{ color: 'var(--color-danger-text)', fontSize: '13px', marginTop: '6px' }}>Error: {ctxError}</p>}
               {snippet && (
                 <pre
                   style={{
-                    background: '#070a12',
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-color)',
                     padding: '10px',
                     fontSize: '11px',
                     fontFamily: 'var(--font-mono)',
-                    color: '#cbd5e1',
-                    borderRadius: '6px',
+                    color: 'var(--text-primary)',
+                    borderRadius: 'var(--radius-sm)',
                     marginTop: '8px',
                     overflow: 'auto',
                   }}
@@ -1049,24 +1049,24 @@ export const TryIt: React.FC = () => {
                   {snippet}
                 </pre>
               )}
-              {fixError && <p style={{ color: '#ef4444', fontSize: '13px', marginTop: '6px' }}>Fix error: {fixError}</p>}
+              {fixError && <p style={{ color: 'var(--color-danger-text)', fontSize: '13px', marginTop: '6px' }}>Fix error: {fixError}</p>}
             </div>
 
             {/* Step 3: Suggested fix */}
             {proposal && (
               <div
                 style={{
-                  background: '#131b2e',
+                  background: 'var(--bg-surface)',
                   padding: '16px',
-                  borderRadius: '10px',
-                  border: '1px solid rgba(16, 185, 129, 0.3)',
+                  borderRadius: 'var(--radius-md)',
+                  border: '1px solid var(--border-color)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                  <span style={{ fontSize: '12px', fontWeight: 700, color: '#10b981', textTransform: 'uppercase' }}>
+                  <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-serif)' }}>
                     3 Suggested fix
                   </span>
-                  <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
+                  <span className="badge badge-neutral" style={{ fontSize: '11px' }}>
                     Validated by code
                   </span>
                 </div>
@@ -1074,8 +1074,9 @@ export const TryIt: React.FC = () => {
                 {/* Diff Viewer */}
                 <div
                   style={{
-                    background: '#070a12',
-                    borderRadius: '6px',
+                    background: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: 'var(--radius-sm)',
                     padding: '10px',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '12px',
@@ -1085,21 +1086,21 @@ export const TryIt: React.FC = () => {
                 >
                   {proposal.edits.map((e, i) => (
                     <div key={i} style={{ marginBottom: '6px' }}>
-                      <div style={{ color: '#64748b' }}>line {e.line}</div>
-                      <div style={{ color: '#f87171', background: 'rgba(239, 68, 68, 0.1)', padding: '2px 6px', borderRadius: '3px' }}>
+                      <div style={{ color: 'var(--text-secondary)' }}>line {e.line}</div>
+                      <div style={{ color: 'var(--color-danger-text)', background: 'var(--color-danger-bg)', padding: '2px 6px', borderRadius: '3px' }}>
                         - {e.old}
                       </div>
-                      <div style={{ color: '#4ade80', background: 'rgba(16, 185, 129, 0.12)', padding: '2px 6px', borderRadius: '3px', marginTop: '2px' }}>
+                      <div style={{ color: 'var(--color-accent)', background: 'var(--color-accent-subtle)', padding: '2px 6px', borderRadius: '3px', marginTop: '2px' }}>
                         + {e.new}
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <p style={{ fontSize: '13px', color: '#cbd5e1', marginBottom: '8px' }}>
-                  <strong>Reason:</strong> {proposal.reason}
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', marginBottom: '8px' }}>
+                  <strong style={{ color: 'var(--text-primary)' }}>Reason:</strong> {proposal.reason}
                 </p>
-                {fixInfo && <p style={{ fontSize: '11px', color: '#64748b', marginBottom: '12px' }}>{fixInfo}</p>}
+                {fixInfo && <p style={{ fontSize: '11px', color: 'var(--text-secondary)', marginBottom: '12px' }}>{fixInfo}</p>}
 
                 {/* Action Buttons: Accept / Discard / Undo */}
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
@@ -1111,7 +1112,7 @@ export const TryIt: React.FC = () => {
                     {applied ? 'Applied' : 'Accept'}
                   </button>
                   {DEMO && (
-                    <span style={{ fontSize: '12px', color: '#f59e0b', fontWeight: 500 }}>
+                    <span style={{ fontSize: '12px', color: 'var(--color-amber-text)', fontWeight: 500 }}>
                       Demo mode: preview only, nothing is saved
                     </span>
                   )}
@@ -1131,42 +1132,42 @@ export const TryIt: React.FC = () => {
                     </button>
                   )}
                 </div>
-                {actionMsg && <p style={{ fontSize: '12px', color: '#38bdf8', marginTop: '8px' }}>{actionMsg}</p>}
+                {actionMsg && <p style={{ fontSize: '12px', color: 'var(--color-accent)', marginTop: '8px' }}>{actionMsg}</p>}
               </div>
             )}
 
             {/* EXTRA: "Verified by code" Card */}
             <div
               style={{
-                background: '#131b2e',
-                borderRadius: '10px',
+                background: 'var(--bg-surface)',
+                borderRadius: 'var(--radius-md)',
                 padding: '16px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                border: '1px solid var(--border-color)',
               }}
             >
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#f8fafc', textTransform: 'uppercase', marginBottom: '10px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-serif)', marginBottom: '10px' }}>
                 Verified by code
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 {/* Contrast Card */}
-                <div style={{ background: '#090d16', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <div style={{ fontSize: '11px', color: '#64748b' }}>Contrast Ratio</div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: proposal ? '#10b981' : '#f59e0b', marginTop: '2px' }}>
+                <div style={{ background: 'var(--bg-subtle)', padding: '10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Contrast Ratio</div>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: proposal ? 'var(--color-accent)' : 'var(--color-amber-text)', marginTop: '2px' }}>
                     {beforeContrast} {proposal ? `→ ${afterContrast}` : ''}
                   </div>
-                  <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '2px' }}>
                     {proposal ? 'WCAG contrast ratio' : (selected ? 'Initial measurement' : 'No selection')}
                   </div>
                 </div>
 
                 {/* Font Size & 14px Threshold */}
-                <div style={{ background: '#090d16', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                  <div style={{ fontSize: '11px', color: '#64748b' }}>Font Size (14px threshold)</div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: (proposedFontSize && proposedFontSize >= 14) ? '#10b981' : '#f59e0b', marginTop: '2px' }}>
+                <div style={{ background: 'var(--bg-subtle)', padding: '10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>Font Size (14px threshold)</div>
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: (proposedFontSize && proposedFontSize >= 14) ? 'var(--color-accent)' : 'var(--color-amber-text)', marginTop: '2px' }}>
                     {beforeFontSize} {proposal ? `→ ${afterFontSize}` : ''}
                   </div>
-                  <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
+                  <div style={{ fontSize: '11px', color: 'var(--text-secondary)', marginTop: '2px' }}>
                     {proposedFontSize && proposedFontSize >= 14 ? 'Meets 14px threshold' : '14px threshold check'}
                   </div>
                 </div>
@@ -1176,31 +1177,31 @@ export const TryIt: React.FC = () => {
             {/* EXTRA: Safety Checklist */}
             <div
               style={{
-                background: '#131b2e',
-                borderRadius: '10px',
+                background: 'var(--bg-surface)',
+                borderRadius: 'var(--radius-md)',
                 padding: '16px',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                border: '1px solid var(--border-color)',
               }}
             >
-              <div style={{ fontSize: '12px', fontWeight: 700, color: '#f8fafc', textTransform: 'uppercase', marginBottom: '10px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', fontFamily: 'var(--font-serif)', marginBottom: '10px' }}>
                 Safety Checklist
               </div>
               <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '13px' }}>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#6ee7b7' }}>
-                  <span>✓</span>
-                  <span style={{ color: '#cbd5e1' }}>Strict Zod proposal schema</span>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span>
+                  <span style={{ color: 'var(--text-primary)' }}>Strict Zod proposal schema</span>
                 </li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#6ee7b7' }}>
-                  <span>✓</span>
-                  <span style={{ color: '#cbd5e1' }}>Clicked line only (max 3 edits)</span>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span>
+                  <span style={{ color: 'var(--text-primary)' }}>Clicked line only (max 3 edits)</span>
                 </li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#6ee7b7' }}>
-                  <span>✓</span>
-                  <span style={{ color: '#cbd5e1' }}>Old text found in target source</span>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span>
+                  <span style={{ color: 'var(--text-primary)' }}>Old text found in target source</span>
                 </li>
-                <li style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#6ee7b7' }}>
-                  <span>✓</span>
-                  <span style={{ color: '#cbd5e1' }}>Modified file parses cleanly</span>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span>
+                  <span style={{ color: 'var(--text-primary)' }}>Modified file parses cleanly</span>
                 </li>
               </ul>
             </div>

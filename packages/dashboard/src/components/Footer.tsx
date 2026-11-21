@@ -8,9 +8,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer
       style={{
-        borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-        backgroundColor: '#070a12',
-        padding: '50px 0 30px',
+        borderTop: '1px solid var(--border-color)',
+        backgroundColor: 'var(--bg-subtle)',
+        padding: '48px 0 32px',
         marginTop: 'auto',
       }}
     >
@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
             gap: '32px',
-            marginBottom: '40px',
+            marginBottom: '36px',
           }}
         >
           {/* Col 1: Brand & Project Info */}
@@ -30,12 +30,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 style={{
                   width: '24px',
                   height: '24px',
-                  borderRadius: '6px',
-                  background: 'linear-gradient(135deg, #6366f1 0%, #06b6d4 100%)',
+                  borderRadius: 'var(--radius-sm)',
+                  background: 'var(--color-accent)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: '#fff',
+                  color: 'var(--text-on-accent)',
                 }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -43,16 +43,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <circle cx="12" cy="12" r="2" fill="currentColor" />
                 </svg>
               </div>
-              <span style={{ fontWeight: 700, fontSize: '16px', color: '#f8fafc' }}>Point-and-Fix</span>
+              <span style={{ fontWeight: 600, fontSize: '16px', fontFamily: 'var(--font-serif)', color: 'var(--text-primary)' }}>Point-and-Fix</span>
             </div>
-            <p style={{ color: '#94a3b8', fontSize: '14px', lineHeight: 1.5, maxWidth: '300px' }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', lineHeight: 1.5, maxWidth: '300px' }}>
               Surgical one-line UI fixes for AI-generated React websites. Validated by code (schema, clicked line only, parse check).
             </p>
           </div>
 
           {/* Col 2: Navigation */}
           <div>
-            <h4 style={{ color: '#f8fafc', fontSize: '14px', fontWeight: 600, marginBottom: '14px' }}>Navigation</h4>
+            <h4 style={{ color: 'var(--text-primary)', fontSize: '15px', fontWeight: 600, fontFamily: 'var(--font-serif)', marginBottom: '14px' }}>Navigation</h4>
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px', padding: 0 }}>
               {[
                 { id: 'home', label: 'Home' },
@@ -67,15 +67,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#94a3b8',
+                      color: 'var(--text-secondary)',
                       fontSize: '14px',
                       cursor: 'pointer',
                       padding: 0,
                       textAlign: 'left',
                       transition: 'color 0.15s ease',
                     }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#f8fafc')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = '#94a3b8')}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--text-primary)')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                   >
                     {item.label}
                   </button>
@@ -86,11 +86,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Col 3: Research & Author */}
           <div>
-            <h4 style={{ color: '#f8fafc', fontSize: '14px', fontWeight: 600, marginBottom: '14px' }}>Author & Capstone</h4>
-            <p style={{ color: '#94a3b8', fontSize: '14px', marginBottom: '8px' }}>
-              B.Tech Final-Year Project by <strong>Bhavika Garg</strong>
+            <h4 style={{ color: 'var(--text-primary)', fontSize: '15px', fontWeight: 600, fontFamily: 'var(--font-serif)', marginBottom: '14px' }}>Author & Capstone</h4>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '8px' }}>
+              B.Tech Final-Year Project by <strong style={{ color: 'var(--text-primary)' }}>Bhavika Garg</strong>
             </p>
-            <p style={{ fontSize: '13px', color: '#64748b', marginBottom: '12px' }}>
+            <p style={{ fontSize: '13px', color: 'var(--text-muted)', marginBottom: '12px' }}>
               Evaluated on 114 test cases with Groq Llama 3.3.
             </p>
             <a
@@ -101,9 +101,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                color: '#818cf8',
+                color: 'var(--color-accent)',
                 fontSize: '13px',
-                textDecoration: 'none',
               }}
             >
               <span>GitHub: Bhavikagarg1312</span>
@@ -116,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         <div
           style={{
-            borderTop: '1px solid rgba(255, 255, 255, 0.05)',
+            borderTop: '1px solid var(--border-color)',
             paddingTop: '20px',
             display: 'flex',
             alignItems: 'center',
@@ -124,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             flexWrap: 'wrap',
             gap: '12px',
             fontSize: '13px',
-            color: '#64748b',
+            color: 'var(--text-muted)',
           }}
         >
           <div>© {new Date().getFullYear()} Point-and-Fix. Built for reliable web code repair.</div>
