@@ -80,6 +80,7 @@ function getLuminance(r: number, g: number, b: number): number {
 }
 
 function calculateContrastRatio(fg: string, bg: string): string {
+  if (!fg) return '-'
   const [r1, g1, b1] = parseColor(fg)
   const [r2, g2, b2] = parseColor(bg || '#0f172a')
   const l1 = getLuminance(r1, g1, b1)
@@ -88,6 +89,29 @@ function calculateContrastRatio(fg: string, bg: string): string {
   const darker = Math.min(l1, l2)
   const ratio = (lighter + 0.05) / (darker + 0.05)
   return ratio.toFixed(1) + ':1'
+}
+
+function extractProposedStyles(proposal: Proposal | null) {
+  if (!proposal || !proposal.edits) return {}
+  let color: string | undefined
+  let backgroundColor: string | undefined
+  let fontSize: number | undefined
+
+  for (const edit of proposal.edits) {
+    const text = edit.new
+    const colorMatch = text.match(/color\s*:\s*['"]([^'"]+)['"]/i)
+    if (colorMatch) color = colorMatch[1]
+
+    const bgMatch = text.match(/(?:backgroundColor|background)\s*:\s*['"]([^'"]+)['"]/i)
+    if (bgMatch) backgroundColor = bgMatch[1]
+
+    const fontMatch = text.match(/fontSize\s*:\s*(?:['"]?(\d+)px?['"]?|(\d+))/i)
+    if (fontMatch) {
+      fontSize = parseInt(fontMatch[1] || fontMatch[2], 10)
+    }
+  }
+
+  return { color, backgroundColor, fontSize }
 }
 
 export const TryIt: React.FC = () => {
@@ -105,6 +129,7 @@ export const TryIt: React.FC = () => {
   // Active loaded code for the sandbox
   const [currentCode, setCurrentCode] = useState<string>(SAMPLE_GENERATED_CODE)
   const [activeSourceMode, setActiveSourceMode] = useState<'sample' | 'custom'>('sample')
+  const [isStubComponent, setIsStubComponent] = useState(true)
 
   // Preview & Selection states
   const frameRef = useRef<HTMLIFrameElement>(null)
@@ -124,7 +149,7 @@ export const TryIt: React.FC = () => {
   const [loading, setLoading] = useState(false)
   const [applied, setApplied] = useState(false)
   const [actionMsg, setActionMsg] = useState('')
-  const [aiSeenRange, setAiSeenRange] = useState<{ from: number; to: number }>({ from: 35, to: 45 })
+  const [aiSeenRange, setAiSeenRange] = useState<{ from: number; to: number } | null>(null)
 
   const PRESETS = [
     'font too small',
@@ -153,6 +178,7 @@ export const TryIt: React.FC = () => {
         if (data.code) {
           setCurrentCode(data.code)
           setActiveSourceMode('custom')
+          setIsStubComponent(false)
           setGenerating(false)
           return
         }
@@ -162,9 +188,10 @@ export const TryIt: React.FC = () => {
       console.info('Using stubbed sample component until /api/generate is ready.')
     }
 
-    // Fallback stub:
+    // Fallback stub: show "Sample component (stub)", never present it as AI output
     setCurrentCode(SAMPLE_GENERATED_CODE)
     setActiveSourceMode('custom')
+    setIsStubComponent(true)
     setGenerating(false)
   }
 
@@ -185,6 +212,7 @@ export const TryIt: React.FC = () => {
     }
     setCurrentCode(pastedCode)
     setActiveSourceMode('custom')
+    setIsStubComponent(false)
     setSelected(null)
     setProposal(null)
   }
@@ -350,14 +378,28 @@ export const TryIt: React.FC = () => {
   }
 
   // Dynamic values for "Verified by code" card
-  const rawFontSize = selected ? parseInt(selected.styles.fontSize, 10) || 12 : 11
-  const targetFontSize = proposal ? Math.max(rawFontSize, 14) : rawFontSize
-  const beforeContrast = selected ? calculateContrastRatio(selected.styles.color, selected.styles.backgroundColor) : '2.1:1'
-  const afterContrast = proposal ? '7.8:1' : beforeContrast
+  const proposedStyles = extractProposedStyles(proposal)
+  const rawFontSize = selected ? parseInt(selected.styles.fontSize, 10) || null : null
+  const proposedFontSize = proposedStyles.fontSize ?? rawFontSize
+  const beforeFontSize = rawFontSize ? `${rawFontSize}px` : (selected ? selected.styles.fontSize || '-' : '-')
+  const afterFontSize = proposal ? (proposedFontSize ? `${proposedFontSize}px` : beforeFontSize) : '-'
 
-  // "What the AI saw" line count calculation
-  const seenLinesCount = Math.max(1, aiSeenRange.to - aiSeenRange.from + 1)
-  const totalPageLines = currentCode.split('\n').length || 89
+  const beforeContrast = selected
+    ? calculateContrastRatio(selected.styles.color, selected.styles.backgroundColor)
+    : '-'
+
+  const afterContrast = proposal
+    ? (selected
+        ? calculateContrastRatio(
+            proposedStyles.color ?? selected.styles.color,
+            proposedStyles.backgroundColor ?? selected.styles.backgroundColor
+          )
+        : '-')
+    : '-'
+
+  // "What the AI saw" line count calculation from real API response
+  const totalPageLines = currentCode.split(/\r?\n/).length
+  const linesSent = aiSeenRange ? Math.max(1, aiSeenRange.to - aiSeenRange.from + 1) : null
 
   return (
     <div style={{ padding: '28px 0', minHeight: 'calc(100vh - 160px)' }}>
@@ -495,6 +537,16 @@ export const TryIt: React.FC = () => {
                 {generating ? 'Generating...' : 'Generate'}
               </button>
             </div>
+            {isStubComponent && (
+              <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span className="badge badge-amber" style={{ fontSize: '11px' }}>
+                  Sample component (stub)
+                </span>
+                <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+                  Loaded hardcoded sample component until /api/generate endpoint is connected.
+                </span>
+              </div>
+            )}
           </div>
         )}
 
@@ -615,7 +667,7 @@ export const TryIt: React.FC = () => {
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }} />
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }} />
                 <span style={{ color: '#94a3b8', fontSize: '13px', marginLeft: '8px', fontFamily: 'var(--font-mono)' }}>
-                  {activeSourceMode === 'sample' ? `sample-site: ${page}` : 'custom-preview.tsx'}
+                  {activeSourceMode === 'sample' ? `sample-site: ${page}` : (isStubComponent ? 'Sample component (stub)' : 'custom-preview.tsx')}
                 </span>
               </div>
 
@@ -728,7 +780,6 @@ export const TryIt: React.FC = () => {
                 padding: '10px 14px',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'space-between',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -737,12 +788,9 @@ export const TryIt: React.FC = () => {
                   <circle cx="12" cy="12" r="3" />
                 </svg>
                 <span style={{ fontSize: '13px', color: '#f8fafc', fontWeight: 600 }}>
-                  What the AI saw: {seenLinesCount} of {totalPageLines} lines
+                  What the AI saw: {linesSent !== null ? `${linesSent} of ${totalPageLines}` : `- of ${totalPageLines}`} lines
                 </span>
               </div>
-              <span className="badge badge-emerald" style={{ fontSize: '11px' }}>
-                27% fewer tokens
-              </span>
             </div>
 
             {/* Step 1: Selected element */}
@@ -936,7 +984,7 @@ export const TryIt: React.FC = () => {
                 {fixInfo && <p style={{ fontSize: '11px', color: '#64748b', marginBottom: '12px' }}>{fixInfo}</p>}
 
                 {/* Action Buttons: Accept / Discard / Undo */}
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                   <button
                     className="btn btn-primary btn-sm"
                     onClick={acceptFix}
@@ -944,6 +992,11 @@ export const TryIt: React.FC = () => {
                   >
                     {applied ? 'Applied' : 'Accept'}
                   </button>
+                  {DEMO && (
+                    <span style={{ fontSize: '12px', color: '#f59e0b', fontWeight: 500 }}>
+                      Demo mode: preview only, nothing is saved
+                    </span>
+                  )}
                   <button
                     className="btn btn-secondary btn-sm"
                     onClick={() => {
@@ -981,21 +1034,21 @@ export const TryIt: React.FC = () => {
                 <div style={{ background: '#090d16', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                   <div style={{ fontSize: '11px', color: '#64748b' }}>Contrast Ratio</div>
                   <div style={{ fontSize: '14px', fontWeight: 600, color: proposal ? '#10b981' : '#f59e0b', marginTop: '2px' }}>
-                    {beforeContrast} → {afterContrast}
+                    {beforeContrast} {proposal ? `→ ${afterContrast}` : ''}
                   </div>
                   <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
-                    {proposal ? 'WCAG AAA pass' : 'Initial measurement'}
+                    {proposal ? 'WCAG contrast ratio' : (selected ? 'Initial measurement' : 'No selection')}
                   </div>
                 </div>
 
                 {/* Font Size & 14px Threshold */}
                 <div style={{ background: '#090d16', padding: '10px', borderRadius: '6px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
                   <div style={{ fontSize: '11px', color: '#64748b' }}>Font Size (14px threshold)</div>
-                  <div style={{ fontSize: '14px', fontWeight: 600, color: targetFontSize >= 14 ? '#10b981' : '#f59e0b', marginTop: '2px' }}>
-                    {rawFontSize}px → {targetFontSize}px
+                  <div style={{ fontSize: '14px', fontWeight: 600, color: (proposedFontSize && proposedFontSize >= 14) ? '#10b981' : '#f59e0b', marginTop: '2px' }}>
+                    {beforeFontSize} {proposal ? `→ ${afterFontSize}` : ''}
                   </div>
                   <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
-                    {targetFontSize >= 14 ? 'Meets 14px threshold' : 'Under 14px threshold'}
+                    {proposedFontSize && proposedFontSize >= 14 ? 'Meets 14px threshold' : '14px threshold check'}
                   </div>
                 </div>
               </div>
