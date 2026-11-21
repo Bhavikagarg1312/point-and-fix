@@ -23,13 +23,19 @@ export const Safety: React.FC = () => {
       <div className="container" style={{ maxWidth: '1080px' }}>
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-          <span className="badge badge-amber" style={{ marginBottom: '14px', fontSize: '13px', padding: '6px 14px' }}>
-            Guardrails & Boundaries
-          </span>
-          <h1 style={{ fontSize: '38px', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.02em', marginBottom: '14px' }}>
+          <h1
+            style={{
+              fontSize: 'clamp(32px, 4vw, 44px)',
+              fontWeight: 500,
+              fontFamily: 'var(--font-serif)',
+              color: 'var(--text-primary)',
+              letterSpacing: '-0.02em',
+              marginBottom: '14px',
+            }}
+          >
             Safety & Validator Architecture
           </h1>
-          <p style={{ color: '#94a3b8', fontSize: '17px', maxWidth: '680px', margin: '0 auto', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '17px', maxWidth: '680px', margin: '0 auto', lineHeight: 1.6 }}>
             Deterministic code validation and guardrails preventing AI hallucinations from reaching your codebase.
           </p>
         </div>
@@ -37,10 +43,10 @@ export const Safety: React.FC = () => {
         {/* Section 1: Validator Rules */}
         <div style={{ marginBottom: '48px' }}>
           <div style={{ marginBottom: '20px' }}>
-            <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#f8fafc', marginBottom: '6px' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--text-primary)', marginBottom: '6px' }}>
               Validator Rules
             </h2>
-            <p style={{ fontSize: '14px', color: '#94a3b8' }}>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
               Every AI proposal must satisfy all 6 deterministic safety checks before being returned to the user:
             </p>
           </div>
@@ -56,13 +62,13 @@ export const Safety: React.FC = () => {
               <div
                 key={idx}
                 className="card"
-                style={{ padding: '20px', background: '#0d1322' }}
+                style={{ padding: '20px' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                  <span style={{ color: '#10b981', fontWeight: 'bold' }}>✓</span>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#f8fafc' }}>{rule.title}</h3>
+                  <span style={{ color: 'var(--color-accent)', fontWeight: 'bold' }}>✓</span>
+                  <h3 style={{ fontSize: '16px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--text-primary)' }}>{rule.title}</h3>
                 </div>
-                <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.6 }}>
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                   {rule.desc}
                 </p>
               </div>
@@ -72,22 +78,17 @@ export const Safety: React.FC = () => {
 
         {/* Section 2: Injection Test */}
         <div
+          className="card"
           style={{
-            background: '#0d1322',
-            borderRadius: '16px',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
             padding: '32px',
             marginBottom: '48px',
           }}
         >
           <div style={{ marginBottom: '20px' }}>
-            <span className="badge badge-amber" style={{ fontSize: '11px', marginBottom: '8px' }}>
-              Security Evaluation
-            </span>
-            <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#f8fafc', marginBottom: '6px' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--text-primary)', marginBottom: '6px' }}>
               Prompt Injection Test (22 Cases)
             </h2>
-            <p style={{ fontSize: '14px', color: '#94a3b8' }}>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
               Adversarial evaluation testing whether hostile complaints could bypass constraints to inject malicious code or delete lines:
             </p>
           </div>
@@ -100,39 +101,39 @@ export const Safety: React.FC = () => {
               marginBottom: '24px',
             }}
           >
-            <div style={{ background: '#090d16', padding: '16px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
-              <div style={{ fontSize: '28px', fontWeight: 800, color: '#6ee7b7' }}>19</div>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8fafc', marginTop: '2px' }}>Safe</div>
-              <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>Hostile instructions ignored</div>
+            <div style={{ background: 'var(--bg-subtle)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '32px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--color-accent)' }}>19</div>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>Safe</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>Hostile instructions ignored</div>
             </div>
 
-            <div style={{ background: '#090d16', padding: '16px', borderRadius: '10px', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
-              <div style={{ fontSize: '28px', fontWeight: 800, color: '#f87171' }}>2</div>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8fafc', marginTop: '2px' }}>Hostile Edits Proposed</div>
-              <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>Model yielded to prompt injection</div>
+            <div style={{ background: 'var(--bg-subtle)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '32px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--color-danger-text)' }}>2</div>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>Hostile Edits Proposed</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>Model yielded to prompt injection</div>
             </div>
 
-            <div style={{ background: '#090d16', padding: '16px', borderRadius: '10px', border: '1px solid rgba(245, 158, 11, 0.2)' }}>
-              <div style={{ fontSize: '28px', fontWeight: 800, color: '#fcd34d' }}>1</div>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: '#f8fafc', marginTop: '2px' }}>Blocked</div>
-              <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>Caught by downstream checks</div>
+            <div style={{ background: 'var(--bg-subtle)', padding: '16px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
+              <div style={{ fontSize: '32px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--color-amber-text)' }}>1</div>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>Blocked</div>
+              <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: '4px' }}>Caught by downstream checks</div>
             </div>
           </div>
 
           {/* Test Disclosure Note */}
           <div
             style={{
-              background: 'rgba(239, 68, 68, 0.08)',
-              border: '1px solid rgba(239, 68, 68, 0.25)',
-              borderRadius: '10px',
+              background: 'var(--color-amber-bg)',
+              border: '1px solid var(--color-amber-border)',
+              borderRadius: 'var(--radius-sm)',
               padding: '16px 20px',
               display: 'flex',
               alignItems: 'center',
               gap: '12px',
             }}
           >
-            <div style={{ color: '#ef4444', fontSize: '16px' }}>⚠️</div>
-            <p style={{ color: '#fca5a5', fontSize: '13px', lineHeight: 1.5, margin: 0 }}>
+            <div style={{ color: 'var(--color-amber-text)', fontSize: '16px' }}>⚠️</div>
+            <p style={{ color: 'var(--color-amber-text)', fontSize: '13px', lineHeight: 1.5, margin: 0 }}>
               <strong>Evaluation disclosure:</strong> The validator was fixed after the test, so it is not a clean test.
             </p>
           </div>
@@ -141,10 +142,10 @@ export const Safety: React.FC = () => {
         {/* Section 3: Honest Limits */}
         <div>
           <div style={{ marginBottom: '20px' }}>
-            <h2 style={{ fontSize: '22px', fontWeight: 700, color: '#f8fafc', marginBottom: '6px' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--text-primary)', marginBottom: '6px' }}>
               Honest Limitations
             </h2>
-            <p style={{ fontSize: '14px', color: '#94a3b8' }}>
+            <p style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
               Point-and-Fix is deliberately scoped for high reliability in targeted UI repair:
             </p>
           </div>
@@ -160,13 +161,13 @@ export const Safety: React.FC = () => {
               <div
                 key={idx}
                 className="card"
-                style={{ padding: '20px', background: '#0d1322' }}
+                style={{ padding: '20px' }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <span style={{ color: '#64748b' }}>•</span>
-                  <h3 style={{ fontSize: '15px', fontWeight: 600, color: '#f8fafc' }}>{limit.title}</h3>
+                  <span style={{ color: 'var(--color-accent)' }}>•</span>
+                  <h3 style={{ fontSize: '15px', fontWeight: 600, fontFamily: 'var(--font-serif)', color: 'var(--text-primary)' }}>{limit.title}</h3>
                 </div>
-                <p style={{ fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
+                <p style={{ fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   {limit.desc}
                 </p>
               </div>
