@@ -1,4 +1,32 @@
-import { askLLM } from '../packages/server/llm.mjs'
+// Own Groq call for Generate only: more room for output than the frozen fix path in llm.mjs.
+async function askLLM(messages) {
+  const key = process.env.GROQ_API_KEY
+  if (!key) throw new Error('GROQ_API_KEY missing')
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
+    body: JSON.stringify({
+      model: 'openai/gpt-oss-20b',
+      temperature: 0,
+      max_tokens: 4000,
+      reasoning_effort: 'low',
+      messages,
+    }),
+  })
+  if (!res.ok) {
+    const e = new Error(`LLM error ${res.status}`)
+    e.retryAfter = Number(res.headers.get('retry-after')) || null
+    throw e
+  }
+  const data = await res.json()
+  const choice = data.choices?.[0]
+  return {
+    text: choice?.message?.content ?? '',
+    usage: data.usage ?? null,
+    model: 'openai/gpt-oss-20b',
+    finish: choice?.finish_reason ?? null,
+  }
+}
 import { clientIp, rateLimit } from './_guard.mjs'
 import { inspectPastedCode } from './_paste.mjs'
 
@@ -61,7 +89,7 @@ export default async function handler(req, res) {
   }
 
   const code = pullCode(String(llm.text ?? ''))
-  if (code === null) return res.status(422).json({ error: 'model did not return code' })
+  if (code === null) return res.status(422).json({ error: 'model did not return code (finish: ' + llm.finish + ')' })
 
   const checked = inspectPastedCode(code)
   if (!checked.ok) {
