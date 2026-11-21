@@ -147,6 +147,7 @@ export const TryIt: React.FC = () => {
   const [selected, setSelected] = useState<Selection | null>(null)
   const [page, setPage] = useState('d01') // Keep only d01 (Taskwise) for now
   const [viewMode, setViewMode] = useState<'before' | 'after'>('after')
+  const [beforeCode, setBeforeCode] = useState<string | null>(null)
 
   // Inspector & Fix states
   const [token, setToken] = useState('')
@@ -187,7 +188,7 @@ export const TryIt: React.FC = () => {
       })
       const data = await res.json().catch(() => null)
       if (res.ok && data?.code) {
-        setCurrentCode(data.code)
+        setBeforeCode(null); setCurrentCode(data.code)
         setCodeAtRequest(data.code)
         setActiveSourceMode('custom')
         setIsStubComponent(false)
@@ -202,7 +203,7 @@ export const TryIt: React.FC = () => {
     }
 
     // on error keep stub:
-    setCurrentCode(SAMPLE_GENERATED_CODE)
+    setBeforeCode(null); setCurrentCode(SAMPLE_GENERATED_CODE)
     setCodeAtRequest(SAMPLE_GENERATED_CODE)
     setActiveSourceMode('custom')
     setIsStubComponent(true)
@@ -220,7 +221,7 @@ export const TryIt: React.FC = () => {
       setPasteError(err)
       return
     }
-    setCurrentCode(pastedCode)
+    setBeforeCode(null); setCurrentCode(pastedCode)
     setCodeAtRequest(pastedCode)
     setActiveSourceMode('custom')
     setIsStubComponent(false)
@@ -356,6 +357,8 @@ export const TryIt: React.FC = () => {
 
     if (activeSourceMode === 'custom') {
       if (currentCode === codeAtRequest && fixedCode) {
+        setBeforeCode(currentCode)
+        setViewMode('after')
         setCurrentCode(fixedCode)
         setApplied(true)
         setActionMsg('Fix applied')
@@ -610,6 +613,7 @@ export const TryIt: React.FC = () => {
             </div>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
               <input
+                type="search"
                 value={promptInput}
                 onChange={(e) => setPromptInput(e.target.value)}
                 placeholder="Describe your website (e.g. A minimalist dashboard for analytics with action buttons)"
@@ -821,7 +825,7 @@ export const TryIt: React.FC = () => {
                 <iframe
                   ref={iframeRef}
                   sandbox={PF_SANDBOX}
-                  srcDoc={buildSrcDoc(currentCode)}
+                  srcDoc={buildSrcDoc(viewMode === 'before' && beforeCode !== null ? beforeCode : currentCode)}
                   title="paste-preview"
                   style={{
                     width: '100%',
