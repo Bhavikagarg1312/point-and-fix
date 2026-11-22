@@ -59,26 +59,6 @@ export default function GeneratedLandingPage() {
 `
 
 // Helper to calculate approximate contrast ratio
-function parseColor(str: string): [number, number, number] {
-  if (!str) return [255, 255, 255]
-  const rgbMatch = str.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i)
-  if (rgbMatch) {
-    return [parseInt(rgbMatch[1], 10), parseInt(rgbMatch[2], 10), parseInt(rgbMatch[3], 10)]
-  }
-  if (str.startsWith('#')) {
-    let hex = str.slice(1)
-    if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('')
-    if (hex.length >= 6) {
-      return [
-        parseInt(hex.slice(0, 2), 16),
-        parseInt(hex.slice(2, 4), 16),
-        parseInt(hex.slice(4, 6), 16),
-      ]
-    }
-  }
-  return [255, 255, 255]
-}
-
 function getLuminance(r: number, g: number, b: number): number {
   const [rs, gs, bs] = [r, g, b].map((c) => {
     const s = c / 255
@@ -87,10 +67,34 @@ function getLuminance(r: number, g: number, b: number): number {
   return 0.2126 * rs + 0.7152 * gs + 0.0722 * bs
 }
 
+function resolveColor(str: string): [number, number, number, number] | null {
+  if (!str) return null
+  const ctx = document.createElement('canvas').getContext('2d')
+  if (!ctx) return null
+  ctx.fillStyle = '#000000'
+  ctx.fillStyle = str
+  const first = ctx.fillStyle
+  ctx.fillStyle = '#ffffff'
+  ctx.fillStyle = str
+  if (first !== ctx.fillStyle) return null
+  ctx.clearRect(0, 0, 1, 1)
+  ctx.fillRect(0, 0, 1, 1)
+  const d = ctx.getImageData(0, 0, 1, 1).data
+  return [d[0], d[1], d[2], d[3] / 255]
+}
+
+function resolveBg(bg: string): [number, number, number] | null {
+  const c = resolveColor(bg)
+  if (!c || c[3] < 0.05) return [255, 255, 255]
+  return [c[0], c[1], c[2]]
+}
 function calculateContrastRatio(fg: string, bg: string): string {
   if (!fg) return '-'
-  const [r1, g1, b1] = parseColor(fg)
-  const [r2, g2, b2] = parseColor(bg || '#0f172a')
+  const c1 = resolveColor(fg)
+  const c2 = resolveBg(bg)
+  if (!c1 || !c2) return '-'
+  const [r1, g1, b1] = c1
+  const [r2, g2, b2] = c2
   const l1 = getLuminance(r1, g1, b1)
   const l2 = getLuminance(r2, g2, b2)
   const lighter = Math.max(l1, l2)
