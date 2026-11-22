@@ -647,7 +647,7 @@ export const TryIt: React.FC = () => {
                   Sample component (stub)
                 </span>
                 <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                  Loaded hardcoded sample component until /api/generate endpoint is connected.
+                  Generate failed, showing a sample page instead.
                 </span>
               </div>
             )}
