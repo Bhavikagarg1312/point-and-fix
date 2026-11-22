@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import d01Raw from '../../../../sample-site/src/pages/d01.tsx?raw'
 import {
   PF_SANDBOX,
   buildSrcDoc,
@@ -134,11 +135,11 @@ export const TryIt: React.FC = () => {
   const [pasteError, setPasteError] = useState('')
 
   // Active loaded code for the sandbox
-  const [currentCode, setCurrentCode] = useState<string>(SAMPLE_GENERATED_CODE)
+  const [currentCode, setCurrentCode] = useState<string>(d01Raw)
   const [fixedCode, setFixedCode] = useState<string | null>(null)
-  const [codeAtRequest, setCodeAtRequest] = useState<string>(SAMPLE_GENERATED_CODE)
-  const [activeSourceMode, setActiveSourceMode] = useState<'sample' | 'custom'>('sample')
-  const [isStubComponent, setIsStubComponent] = useState(true)
+  const [codeAtRequest, setCodeAtRequest] = useState<string>(d01Raw)
+  const [activeSourceMode, setActiveSourceMode] = useState<'sample' | 'custom'>('custom')
+  const [isStubComponent, setIsStubComponent] = useState(false)
 
   // Preview & Selection states
   const iframeRef = useRef<HTMLIFrameElement>(null)
@@ -522,7 +523,8 @@ export const TryIt: React.FC = () => {
                 value={page}
                 onChange={(e) => {
                   setPage(e.target.value)
-                  setActiveSourceMode('sample')
+                  setActiveSourceMode('custom')
+                  setBeforeCode(null); setCurrentCode(d01Raw); setCodeAtRequest(d01Raw); setIsStubComponent(false)
                   setSelected(null)
                   setProposal(null)
                   setFixedCode(null)
